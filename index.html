@@ -73,13 +73,6 @@
         .saving-dot { animation: pulse 1s infinite; }
         @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
 
-        /* Lang toggle */
-        .lang-toggle { display: flex; background: rgba(90,103,216,0.1); border-radius: 8px; padding: 2px; }
-        .lang-btn { padding: 3px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; cursor: pointer; transition: all 0.15s; color: #6b7280; }
-        .lang-btn.active { background: #5a67d8; color: white; }
-        .dark .lang-toggle { background: rgba(129,140,248,0.15); }
-        .dark .lang-btn.active { background: #818cf8; }
-
         /* Theme toggle button */
         .theme-toggle-track { width: 40px; height: 22px; background: #d1d5db; border-radius: 11px; transition: background 0.2s; cursor: pointer; position: relative; }
         .dark .theme-toggle-track { background: #818cf8; }
@@ -186,21 +179,14 @@
                 <svg class="w-8 h-8 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
             </div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-white">3D CRM Studio</h1>
-            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1" id="login-subtitle">Sign in to continue</p>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Увійдіть щоб продовжити</p>
         </div>
         <button onclick="loginWithGoogle()" class="w-full flex items-center justify-center gap-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200 py-3 rounded-xl text-sm font-semibold transition-colors mb-4 shadow-sm">
             <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-            <span id="login-google-btn-text">Continue with Google</span>
+            Увійти через Google
         </button>
         <div id="login-error" class="hidden text-red-600 text-sm text-center bg-red-50 dark:bg-red-900/20 rounded-lg px-3 py-2 mb-3"></div>
-        <div class="flex items-center justify-between mt-6">
-            <p class="text-xs text-gray-400" id="login-secured">Secured by Supabase</p>
-            <!-- Language toggle on login screen -->
-            <div class="lang-toggle" id="login-lang-toggle">
-                <div class="lang-btn" id="login-lang-uk" onclick="setLang('uk')">UA</div>
-                <div class="lang-btn active" id="login-lang-en" onclick="setLang('en')">EN</div>
-            </div>
-        </div>
+        <p class="text-xs text-gray-400 text-center mt-6">Захищено Supabase</p>
     </div>
 </div>
 
@@ -216,34 +202,34 @@
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                 3D CRM Studio
             </h1>
-            <p class="text-xs text-gray-400 mt-1 truncate" id="sidebar-user-email">Loading...</p>
+            <p class="text-xs text-gray-400 mt-1 truncate" id="sidebar-user-email">Завантаження...</p>
         </div>
 
         <nav class="flex-1 p-3 space-y-0.5 overflow-y-auto">
             <button onclick="navigateTo('3d')" data-nav="3d" class="sidebar-link active w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                <span data-t="nav3d">3D Visualization</span>
+                <span>3D Візуалізація</span>
                 <span id="nav-badge-3d" class="ml-auto text-xs bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300 px-2 py-0.5 rounded-full font-mono">0</span>
             </button>
             <button onclick="navigateTo('other')" data-nav="other" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <span data-t="navOther">Other Income</span>
+                <span>Інші доходи</span>
             </button>
             <button onclick="navigateTo('designers')" data-nav="designers" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                <span data-t="navDesigners">Designers</span>
+                <span>Дизайнери</span>
             </button>
             <button onclick="navigateTo('archive')" data-nav="archive" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
-                <span data-t="navArchive">Archive</span>
+                <span>Архів</span>
             </button>
             <button onclick="navigateTo('trash')" data-nav="trash" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                <span data-t="navTrash">Trash</span>
+                <span>Кошик</span>
             </button>
             <button onclick="navigateTo('stats')" data-nav="stats" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                <span data-t="navStats">Statistics</span>
+                <span>Статистика</span>
             </button>
         </nav>
 
@@ -251,17 +237,14 @@
             <!-- Save status -->
             <div class="px-4 py-1.5 flex items-center gap-2">
                 <span id="save-status-dot" class="w-2 h-2 rounded-full bg-green-500 shrink-0"></span>
-                <span id="save-status-label" class="text-xs text-gray-400 truncate" data-t="savedCloud">Saved to cloud</span>
+                <span id="save-status-label" class="text-xs text-gray-400 truncate">Збережено в хмарі</span>
             </div>
 
-            <!-- Language + Theme row -->
+            <!-- Theme row -->
             <div class="px-4 py-2 flex items-center justify-between">
-                <div class="lang-toggle" id="sidebar-lang-toggle">
-                    <div class="lang-btn" id="sidebar-lang-uk" onclick="setLang('uk')">UA</div>
-                    <div class="lang-btn active" id="sidebar-lang-en" onclick="setLang('en')">EN</div>
-                </div>
+                <span class="text-xs text-gray-500 dark:text-gray-400">Тема</span>
                 <!-- Theme toggle -->
-                <button onclick="toggleTheme()" class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors" title="Toggle theme">
+                <button onclick="toggleTheme()" class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors" title="Змінити тему">
                     <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                     <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                     <div class="theme-toggle-track"><div class="theme-toggle-thumb"></div></div>
@@ -270,16 +253,16 @@
 
             <button onclick="exportData()" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                <span data-t="exportData">Export Data</span>
+                <span>Експорт даних</span>
             </button>
             <label class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                <span data-t="importData">Import Data</span>
+                <span>Імпорт даних</span>
                 <input type="file" accept=".json" onchange="importData(event)" class="hidden">
             </label>
             <button onclick="doLogout()" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-500 dark:text-red-400">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                <span data-t="logout">Log out</span>
+                <span>Вийти</span>
             </button>
         </div>
     </aside>
@@ -294,7 +277,7 @@
         <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-20 hidden lg:hidden" onclick="toggleSidebar()"></div>
 
         <!-- FAB: floating action button for new project (mobile only) -->
-        <button class="fab" id="fab-btn" onclick="fabAction()" title="New">
+        <button class="fab" id="fab-btn" onclick="fabAction()" title="Додати">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
         </button>
 
@@ -304,47 +287,47 @@
             <section id="section-3d" class="section fade-in">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
                     <div>
-                        <h2 class="text-2xl font-bold" data-t="h3d">3D Visualization</h2>
-                        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1" data-t="h3dSub">Manage 3D visualization projects</p>
+                        <h2 class="text-2xl font-bold">3D Візуалізація</h2>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Управління проектами з 3D візуалізації</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <!-- Filter toggle (mobile only) -->
                         <button onclick="toggleFilters()" class="filter-toggle-btn items-center gap-2 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/></svg>
-                            <span data-t="filters">Filters</span> <span id="filter-active-count" class="hidden ml-1 bg-indigo-600 text-white text-xs rounded-full w-4 h-4 inline-flex items-center justify-center"></span>
+                            <span>Фільтри</span> <span id="filter-active-count" class="hidden ml-1 bg-indigo-600 text-white text-xs rounded-full w-4 h-4 inline-flex items-center justify-center"></span>
                         </button>
                         <!-- New project (hidden on mobile — use FAB) -->
                         <button onclick="openProjectModal()" class="filter-new-btn-desktop items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                            <span data-t="newProject">New Project</span>
+                            <span>Новий проект</span>
                         </button>
                     </div>
                 </div>
                 <!-- Filters panel -->
                 <div id="filters-panel" class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4 mb-4 flex flex-wrap gap-3 items-end">
                     <div>
-                        <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1" data-t="search">Search</label>
-                        <input type="text" id="filter-3d-search" oninput="renderProjects()" placeholder="" data-tp="searchPlaceholder" class="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm w-44 focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none">
+                        <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Пошук</label>
+                        <input type="text" id="filter-3d-search" oninput="renderProjects()" placeholder="Назва проекту..." class="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm w-44 focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1" data-t="designer">Designer</label>
+                        <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Дизайнер</label>
                         <select id="filter-3d-designer" onchange="renderProjects()" class="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm w-44 focus:ring-2 focus:ring-indigo-400 outline-none"></select>
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1" data-t="status">Status</label>
+                        <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Статус</label>
                         <select id="filter-3d-status" onchange="renderProjects()" class="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm w-44 focus:ring-2 focus:ring-indigo-400 outline-none">
-                            <option value="" data-t="allStatuses">All statuses</option>
-                            <option value="none" data-t="statusNone">No payment</option>
-                            <option value="advance" data-t="statusAdvance">Advance paid</option>
-                            <option value="paid" data-t="statusPaid">Fully paid</option>
+                            <option value="">Всі статуси</option>
+                            <option value="none">Немає оплати</option>
+                            <option value="advance">Є аванс</option>
+                            <option value="paid">Оплачено</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1" data-t="year">Year</label>
+                        <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Рік</label>
                         <select id="filter-3d-year" onchange="renderProjects()" class="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm w-28 focus:ring-2 focus:ring-indigo-400 outline-none"></select>
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1" data-t="month">Month</label>
+                        <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Місяць</label>
                         <select id="filter-3d-month" onchange="renderProjects()" class="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm w-36 focus:ring-2 focus:ring-indigo-400 outline-none"></select>
                     </div>
                 </div>
@@ -356,16 +339,17 @@
                         <table class="w-full text-sm" id="projects-table">
                             <thead class="bg-gray-50 dark:bg-gray-800/60 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                                 <tr>
-                                    <th class="px-4 py-3 text-left" onclick="sortProjects('date')"><span data-t="colDate">Date</span> <span class="sort-arrow active" id="sort-3d-date">▼</span></th>
-                                    <th class="px-4 py-3 text-left" onclick="sortProjects('designer')"><span data-t="colDesigner">Designer</span> <span class="sort-arrow" id="sort-3d-designer">▼</span></th>
-                                    <th class="px-4 py-3 text-left" onclick="sortProjects('name')"><span data-t="colName">Name</span> <span class="sort-arrow" id="sort-3d-name">▼</span></th>
-                                    <th class="px-4 py-3 text-right" onclick="sortProjects('area')"><span data-t="colArea">Area, m²</span> <span class="sort-arrow" id="sort-3d-area">▼</span></th>
-                                    <th class="px-4 py-3 text-right" onclick="sortProjects('price')"><span data-t="colPrice">$/m²</span> <span class="sort-arrow" id="sort-3d-price">▼</span></th>
-                                    <th class="px-4 py-3 text-right" onclick="sortProjects('total')"><span data-t="colTotal">Total, $</span> <span class="sort-arrow" id="sort-3d-total">▼</span></th>
-                                    <th class="px-4 py-3 text-right" onclick="sortProjects('debt')"><span data-t="colDebt">Debt, $</span> <span class="sort-arrow" id="sort-3d-debt">▼</span></th>
-                                    <th class="px-4 py-3 text-center" onclick="sortProjects('deadline')"><span data-t="colDeadline">Deadline</span> <span class="sort-arrow" id="sort-3d-deadline">▼</span></th>
-                                    <th class="px-4 py-3 text-center"><span data-t="colStatus">Status</span></th>
-                                    <th class="px-4 py-3 text-center"><span data-t="colActions">Actions</span></th>
+                                    <th class="px-4 py-3 text-left" onclick="sortProjects('date')"><span>Дата</span> <span class="sort-arrow active" id="sort-3d-date">▼</span></th>
+                                    <th class="px-4 py-3 text-left" onclick="sortProjects('designer')"><span>Дизайнер</span> <span class="sort-arrow" id="sort-3d-designer">▼</span></th>
+                                    <th class="px-4 py-3 text-left" onclick="sortProjects('name')"><span>Назва</span> <span class="sort-arrow" id="sort-3d-name">▼</span></th>
+                                    <th class="px-4 py-3 text-right" onclick="sortProjects('area')"><span>Площа, м²</span> <span class="sort-arrow" id="sort-3d-area">▼</span></th>
+                                    <th class="px-4 py-3 text-right" onclick="sortProjects('price')"><span>$/м²</span> <span class="sort-arrow" id="sort-3d-price">▼</span></th>
+                                    <th class="px-4 py-3 text-right" onclick="sortProjects('total')"><span>Сума, $</span> <span class="sort-arrow" id="sort-3d-total">▼</span></th>
+                                    <th class="px-4 py-3 text-right" onclick="sortProjects('advance')"><span>Аванс, $</span> <span class="sort-arrow" id="sort-3d-advance">▼</span></th>
+                                    <th class="px-4 py-3 text-right" onclick="sortProjects('debt')"><span>Борг, $</span> <span class="sort-arrow" id="sort-3d-debt">▼</span></th>
+                                    <th class="px-4 py-3 text-center" onclick="sortProjects('deadline')"><span>Дедлайн</span> <span class="sort-arrow" id="sort-3d-deadline">▼</span></th>
+                                    <th class="px-4 py-3 text-center"><span>Статус</span></th>
+                                    <th class="px-4 py-3 text-center"><span>Дії</span></th>
                                 </tr>
                             </thead>
                             <tbody id="projects-tbody" class="divide-y divide-gray-50 dark:divide-gray-800"></tbody>
@@ -373,8 +357,8 @@
                     </div>
                     <div id="projects-empty" class="hidden p-16 text-center text-gray-400">
                         <svg class="w-14 h-14 mx-auto mb-4 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                        <p class="font-semibold" data-t="noProjects">No projects yet</p>
-                        <p class="text-sm mt-1" data-t="noProjectsSub">Click "New Project" to add the first one</p>
+                        <p class="font-semibold">Проектів поки немає</p>
+                        <p class="text-sm mt-1">Натисніть «Новий проект» щоб додати перший</p>
                     </div>
                 </div>
                 <!-- Cards (mobile) -->
@@ -385,13 +369,13 @@
             <section id="section-other" class="section fade-in hidden">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
-                        <h2 class="text-2xl font-bold" data-t="hOther">Other Income</h2>
-                        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1" data-t="hOtherSub">Additional income sources</p>
+                        <h2 class="text-2xl font-bold">Інші доходи</h2>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Додаткові джерела доходу</p>
                     </div>
                     <!-- New record btn hidden on mobile (use FAB) -->
                     <button onclick="openOtherIncomeModal()" class="filter-new-btn-desktop items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                        <span data-t="newRecord">New Record</span>
+                        <span>Новий запис</span>
                     </button>
                 </div>
                 <!-- Desktop table -->
@@ -400,10 +384,10 @@
                         <table class="w-full text-sm">
                             <thead class="bg-gray-50 dark:bg-gray-800/60 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                                 <tr>
-                                    <th class="px-4 py-3 text-left" data-t="colDate">Date</th>
-                                    <th class="px-4 py-3 text-left" data-t="colDesc">Description</th>
-                                    <th class="px-4 py-3 text-right" data-t="colAmountUah">Amount, ₴</th>
-                                    <th class="px-4 py-3 text-center" data-t="colActions">Actions</th>
+                                    <th class="px-4 py-3 text-left">Дата</th>
+                                    <th class="px-4 py-3 text-left">Опис</th>
+                                    <th class="px-4 py-3 text-right">Сума, ₴</th>
+                                    <th class="px-4 py-3 text-center">Дії</th>
                                 </tr>
                             </thead>
                             <tbody id="other-tbody" class="divide-y divide-gray-50 dark:divide-gray-800"></tbody>
@@ -411,14 +395,14 @@
                     </div>
                     <div id="other-empty" class="hidden p-16 text-center text-gray-400">
                         <svg class="w-14 h-14 mx-auto mb-4 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <p class="font-semibold" data-t="noRecords">No records yet</p>
+                        <p class="font-semibold">Записів поки немає</p>
                     </div>
                 </div>
                 <!-- Mobile cards -->
                 <div class="other-mobile-cards" id="other-cards"></div>
                 <div id="other-empty-mobile" class="hidden other-mobile-cards p-16 text-center text-gray-400">
                     <svg class="w-14 h-14 mx-auto mb-4 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <p class="font-semibold" data-t="noRecords">No records yet</p>
+                    <p class="font-semibold">Записів поки немає</p>
                 </div>
             </section>
 
@@ -426,44 +410,44 @@
             <section id="section-designers" class="section fade-in hidden">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
-                        <h2 class="text-2xl font-bold" data-t="hDesigners">Designers</h2>
-                        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1" data-t="hDesignersSub">Manage your designer list</p>
+                        <h2 class="text-2xl font-bold">Дизайнери</h2>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Управління списком дизайнерів</p>
                     </div>
                     <button onclick="openDesignerModal()" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                        <span data-t="newDesigner">New Designer</span>
+                        <span>Новий дизайнер</span>
                     </button>
                 </div>
                 <div id="designers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 <div id="designers-empty" class="hidden p-16 text-center text-gray-400">
-                    <p class="font-semibold" data-t="noDesigners">No designers yet</p>
+                    <p class="font-semibold">Дизайнерів поки немає</p>
                 </div>
             </section>
 
             <!-- ARCHIVE SECTION -->
             <section id="section-archive" class="section fade-in hidden">
                 <div class="mb-6">
-                    <h2 class="text-2xl font-bold" data-t="hArchive">Archive</h2>
-                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-1" data-t="hArchiveSub">Completed and paid projects</p>
+                    <h2 class="text-2xl font-bold">Архів</h2>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Завершені та оплачені проекти</p>
                 </div>
                 <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm">
                             <thead class="bg-gray-50 dark:bg-gray-800/60 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                                 <tr>
-                                    <th class="px-4 py-3 text-left" data-t="colDate">Date</th>
-                                    <th class="px-4 py-3 text-left" data-t="colDesigner">Designer</th>
-                                    <th class="px-4 py-3 text-left" data-t="colName">Name</th>
-                                    <th class="px-4 py-3 text-right" data-t="colArea">Area, m²</th>
-                                    <th class="px-4 py-3 text-right" data-t="colTotal">Total, $</th>
-                                    <th class="px-4 py-3 text-center" data-t="colActions">Actions</th>
+                                    <th class="px-4 py-3 text-left">Дата</th>
+                                    <th class="px-4 py-3 text-left">Дизайнер</th>
+                                    <th class="px-4 py-3 text-left">Назва</th>
+                                    <th class="px-4 py-3 text-right">Площа, м²</th>
+                                    <th class="px-4 py-3 text-right">Сума, $</th>
+                                    <th class="px-4 py-3 text-center">Дії</th>
                                 </tr>
                             </thead>
                             <tbody id="archive-tbody" class="divide-y divide-gray-50 dark:divide-gray-800"></tbody>
                         </table>
                     </div>
                     <div id="archive-empty" class="hidden p-16 text-center text-gray-400">
-                        <p class="font-semibold" data-t="archiveEmpty">Archive is empty</p>
+                        <p class="font-semibold">Архів порожній</p>
                     </div>
                 </div>
             </section>
@@ -472,11 +456,11 @@
             <section id="section-trash" class="section fade-in hidden">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
-                        <h2 class="text-2xl font-bold" data-t="hTrash">Trash</h2>
-                        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1" data-t="hTrashSub">Deleted projects</p>
+                        <h2 class="text-2xl font-bold">Кошик</h2>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Видалені проекти</p>
                     </div>
                     <button onclick="emptyTrash()" id="btn-empty-trash" class="hidden inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
-                        <span data-t="emptyTrash">Empty Trash</span>
+                        <span>Очистити кошик</span>
                     </button>
                 </div>
                 <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden">
@@ -484,18 +468,18 @@
                         <table class="w-full text-sm">
                             <thead class="bg-gray-50 dark:bg-gray-800/60 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                                 <tr>
-                                    <th class="px-4 py-3 text-left" data-t="colDate">Date</th>
-                                    <th class="px-4 py-3 text-left" data-t="colDesigner">Designer</th>
-                                    <th class="px-4 py-3 text-left" data-t="colName">Name</th>
-                                    <th class="px-4 py-3 text-right" data-t="colTotal">Total, $</th>
-                                    <th class="px-4 py-3 text-center" data-t="colActions">Actions</th>
+                                    <th class="px-4 py-3 text-left">Дата</th>
+                                    <th class="px-4 py-3 text-left">Дизайнер</th>
+                                    <th class="px-4 py-3 text-left">Назва</th>
+                                    <th class="px-4 py-3 text-right">Сума, $</th>
+                                    <th class="px-4 py-3 text-center">Дії</th>
                                 </tr>
                             </thead>
                             <tbody id="trash-tbody" class="divide-y divide-gray-50 dark:divide-gray-800"></tbody>
                         </table>
                     </div>
                     <div id="trash-empty" class="hidden p-16 text-center text-gray-400">
-                        <p class="font-semibold" data-t="trashEmpty">Trash is empty</p>
+                        <p class="font-semibold">Кошик порожній</p>
                     </div>
                 </div>
             </section>
@@ -503,34 +487,34 @@
             <!-- STATS SECTION -->
             <section id="section-stats" class="section fade-in hidden">
                 <div class="mb-6">
-                    <h2 class="text-2xl font-bold" data-t="hStats">Statistics</h2>
-                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-1" data-t="hStatsSub">Analytics and financial reports</p>
+                    <h2 class="text-2xl font-bold">Статистика</h2>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Аналітика та фінансові звіти</p>
                 </div>
                 <div class="flex border-b border-gray-200 dark:border-gray-700 mb-6">
-                    <button onclick="switchStatsTab('general')" id="stats-tab-general" class="tab-btn active px-6 py-3 text-sm font-medium text-gray-600 dark:text-gray-400" data-t="tabGeneral">General</button>
-                    <button onclick="switchStatsTab('monthly')" id="stats-tab-monthly" class="tab-btn px-6 py-3 text-sm font-medium text-gray-600 dark:text-gray-400" data-t="tabMonthly">Monthly Details</button>
+                    <button onclick="switchStatsTab('general')" id="stats-tab-general" class="tab-btn active px-6 py-3 text-sm font-medium text-gray-600 dark:text-gray-400">Загальна статистика</button>
+                    <button onclick="switchStatsTab('monthly')" id="stats-tab-monthly" class="tab-btn px-6 py-3 text-sm font-medium text-gray-600 dark:text-gray-400">Деталі по місяцях</button>
                 </div>
                 <div id="stats-general" class="fade-in">
                     <div class="flex flex-wrap gap-3 mb-6">
                         <div>
-                            <label class="block text-xs font-medium text-gray-500 mb-1" data-t="year">Year</label>
+                            <label class="block text-xs font-medium text-gray-500 mb-1">Рік</label>
                             <select id="stats-year" onchange="renderStats()" class="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-400 outline-none"></select>
                         </div>
                     </div>
                     <div id="stats-cards" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-6"></div>
                     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-6">
-                        <h3 class="text-base font-semibold mb-4" data-t="incomeByMonth">Income by Month</h3>
+                        <h3 class="text-base font-semibold mb-4">Доходи по місяцях</h3>
                         <div id="stats-chart" class="overflow-x-auto overflow-y-visible"></div>
                     </div>
                 </div>
                 <div id="stats-monthly" class="fade-in hidden">
                     <div class="flex flex-wrap gap-3 mb-6">
                         <div>
-                            <label class="block text-xs font-medium text-gray-500 mb-1" data-t="year">Year</label>
+                            <label class="block text-xs font-medium text-gray-500 mb-1">Рік</label>
                             <select id="stats-monthly-year" onchange="renderMonthlyDetails()" class="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-400 outline-none"></select>
                         </div>
                         <div>
-                            <label class="block text-xs font-medium text-gray-500 mb-1" data-t="month">Month</label>
+                            <label class="block text-xs font-medium text-gray-500 mb-1">Місяць</label>
                             <select id="stats-monthly-month" onchange="renderMonthlyDetails()" class="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-400 outline-none"></select>
                         </div>
                     </div>
@@ -547,23 +531,23 @@
             <button class="bottom-nav-btn active" id="bnav-3d" onclick="navigateTo('3d')">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                 <span id="bnav-badge-3d" class="bottom-nav-badge hidden">0</span>
-                <span data-t="nav3d">3D</span>
+                <span>3D Візуалізація</span>
             </button>
             <button class="bottom-nav-btn" id="bnav-other" onclick="navigateTo('other')">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <span data-t="navOther">Income</span>
+                <span>Інші доходи</span>
             </button>
             <button class="bottom-nav-btn" id="bnav-designers" onclick="navigateTo('designers')">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                <span data-t="navDesigners">Team</span>
+                <span>Дизайнери</span>
             </button>
             <button class="bottom-nav-btn" id="bnav-stats" onclick="navigateTo('stats')">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                <span data-t="navStats">Stats</span>
+                <span>Статистика</span>
             </button>
             <button class="bottom-nav-btn" id="bnav-more" onclick="toggleSidebar()">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                <span>More</span>
+                <span>Ще</span>
             </button>
         </div>
     </nav>
@@ -588,8 +572,8 @@
         <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-sm p-6 border border-gray-100 dark:border-gray-800 scale-in">
             <p id="confirm-text" class="text-center text-base mb-6"></p>
             <div class="flex gap-3 justify-center">
-                <button onclick="confirmAction(false)" class="px-6 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors" data-t="cancel">Cancel</button>
-                <button onclick="confirmAction(true)" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors" data-t="confirm">Confirm</button>
+                <button onclick="confirmAction(false)" class="px-6 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">Скасувати</button>
+                <button onclick="confirmAction(true)" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors">Підтвердити</button>
             </div>
         </div>
     </div>
@@ -605,446 +589,14 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const { createClient } = supabase;
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// ====================================================================
-// I18N — TRANSLATIONS
-// ====================================================================
-const T = {
-    en: {
-        // Login
-        loginSubtitle: 'Sign in to continue',
-        loginGoogleBtn: 'Continue with Google',
-        loginSecured: 'Secured by Supabase',
-        // Nav
-        nav3d: '3D Visualization',
-        navOther: 'Other Income',
-        navDesigners: 'Designers',
-        navArchive: 'Archive',
-        navTrash: 'Trash',
-        navStats: 'Statistics',
-        // Save status
-        savedCloud: 'Saved to cloud',
-        saving: 'Saving...',
-        saveError: 'Save error',
-        // Sidebar actions
-        exportData: 'Export Data',
-        importData: 'Import Data',
-        logout: 'Log out',
-        // 3D Section
-        h3d: '3D Visualization',
-        h3dSub: 'Manage 3D visualization projects',
-        newProject: 'New Project',
-        filters: 'Filters',
-        search: 'Search',
-        searchPlaceholder: 'Project name...',
-        designer: 'Designer',
-        allDesigners: 'All designers',
-        status: 'Status',
-        allStatuses: 'All statuses',
-        statusNone: 'No payment',
-        statusAdvance: 'Advance paid',
-        statusPaid: 'Fully paid',
-        year: 'Year',
-        allYears: 'All',
-        month: 'Month',
-        allMonths: 'All',
-        // Table cols
-        colDate: 'Date',
-        colDesigner: 'Designer',
-        colName: 'Name',
-        colArea: 'Area, m²',
-        colPrice: '$/m²',
-        colTotal: 'Total, $',
-        colDebt: 'Debt, $',
-        colDeadline: 'Deadline',
-        colStatus: 'Status',
-        colActions: 'Actions',
-        colDesc: 'Description',
-        colAmountUah: 'Amount, ₴',
-        // Empty states
-        noProjects: 'No projects yet',
-        noProjectsSub: 'Click "New Project" to add the first one',
-        noRecords: 'No records yet',
-        noDesigners: 'No designers yet',
-        archiveEmpty: 'Archive is empty',
-        trashEmpty: 'Trash is empty',
-        // Summary
-        sumProjects: 'Projects',
-        sumTotal: 'Total amount',
-        sumAdvances: 'Advances received',
-        sumDebt: 'Outstanding debt',
-        // Other income section
-        hOther: 'Other Income',
-        hOtherSub: 'Additional income sources',
-        newRecord: 'New Record',
-        // Designers section
-        hDesigners: 'Designers',
-        hDesignersSub: 'Manage your designer list',
-        newDesigner: 'New Designer',
-        activeProjects: 'Active projects',
-        edit: 'Edit',
-        delete: 'Delete',
-        noContacts: 'No contacts',
-        // Archive
-        hArchive: 'Archive',
-        hArchiveSub: 'Completed and paid projects',
-        unarchive: 'Unarchive',
-        moveToTrash: 'Move to Trash',
-        // Trash
-        hTrash: 'Trash',
-        hTrashSub: 'Deleted projects',
-        emptyTrash: 'Empty Trash',
-        restore: 'Restore',
-        deletePerm: 'Delete permanently',
-        // Stats
-        hStats: 'Statistics',
-        hStatsSub: 'Analytics and financial reports',
-        tabGeneral: 'General',
-        tabMonthly: 'Monthly Details',
-        incomeByMonth: 'Income by Month',
-        totalProjects: 'Total Projects',
-        advancesReceived: '3D Advances',
-        outstandingDebt: 'Outstanding Debt',
-        otherIncome: 'Other Income',
-        avgArea: 'Avg. Area',
-        legend3d: '3D Advances ($)',
-        legendOther: 'Other (₴)',
-        selectYearMonth: 'Select year and month',
-        noDataPeriod: 'No data for this period',
-        advances3d: '3D Advances',
-        photoshoots: 'Photoshoots',
-        // Modals
-        editProject: 'Edit Project',
-        newProjectTitle: 'New Project',
-        startDate: 'Start Date',
-        objectName: "Object Name",
-        objectNamePlaceholder: 'Project name',
-        area: 'Area, m²',
-        pricePerSqm: 'Price per m², $',
-        totalAmount: 'Total Amount',
-        paymentStatus: 'Payment Status',
-        cancel: 'Cancel',
-        save: 'Save',
-        confirm: 'Confirm',
-        editDesigner: 'Edit Designer',
-        newDesignerTitle: 'New Designer',
-        designerName: 'Name *',
-        designerContacts: 'Contacts',
-        designerContactsPlaceholder: 'Phone, email, etc.',
-        designerNamePlaceholder: 'Enter name',
-        newAdvance: 'New Advance Payment',
-        editAdvance: 'Edit Advance',
-        advanceDate: 'Date *',
-        advanceAmount: 'Amount, $ *',
-        advanceComment: 'Comment',
-        addAdvance: 'Add Advance',
-        advancePayments: 'Advance Payments',
-        noAdvances: 'No advances yet',
-        saveChanges: 'Save Changes',
-        paidDisplay: 'Paid',
-        debtDisplay: 'Debt',
-        editRecord: 'Edit Record',
-        newRecordTitle: 'New Income',
-        descLabel: 'Description *',
-        descPlaceholder: 'Income description',
-        amountUah: 'Amount, ₴ *',
-        // Confirms
-        confirmArchive: 'Move project to archive?',
-        confirmTrash: 'Move to Trash?',
-        confirmDeletePerm: 'Delete PERMANENTLY?',
-        confirmEmptyTrash: 'Empty the entire trash?',
-        confirmDeleteDesigner: 'Delete this designer?',
-        confirmDeleteAdvance: 'Delete this advance?',
-        confirmDeleteRecord: 'Delete this record?',
-        confirmImport: 'Import data? Current data will be replaced!',
-        // Toasts
-        toastDesignerSaved: 'Designer saved',
-        toastDesignerDeleted: 'Designer deleted',
-        toastDesignerHasProjects: 'Cannot delete: designer has active projects',
-        toastProjectSaved: 'Project saved',
-        toastProjectUpdated: 'Project updated',
-        toastArchived: 'Project moved to archive',
-        toastUnarchived: 'Project unarchived',
-        toastTrashed: 'Project moved to trash',
-        toastRestored: 'Project restored',
-        toastDeletedPerm: 'Permanently deleted',
-        toastTrashEmptied: 'Trash emptied',
-        toastAdvanceSaved: 'Advance saved',
-        toastAdvanceDeleted: 'Advance deleted',
-        toastRecordSaved: 'Record saved',
-        toastRecordDeleted: 'Record deleted',
-        toastExported: 'Data exported',
-        toastImported: 'Data imported successfully',
-        toastFillRequired: 'Please fill required fields',
-        toastFillAll: 'Please fill all fields',
-        toastFillDateAmount: 'Please fill date and amount',
-        toastInvalidFile: 'Error: invalid file format',
-        toastDesignerNameRequired: "Enter designer's name",
-        toastAmountPositive: 'Amount must be positive',
-        // Deadline
-        deadline: 'Deadline',
-        deadlineOverdue: 'Overdue',
-        deadlineSoon: 'Soon',
-        deadlineToday: 'Today!',
-        daysLeft: 'd left',
-        daysOverdue: 'd overdue',
-        noDeadline: '—',
-        // Notes & Links
-        notesLinks: 'Notes & Links',
-        notesLabel: 'Notes',
-        notesPlaceholder: 'Add notes about the project...',
-        linksLabel: 'Links',
-        addLink: 'Add Link',
-        linkDesc: 'Description',
-        linkUrl: 'URL',
-        linkDescPlaceholder: 'e.g. Google Drive',
-        linkUrlPlaceholder: 'https://...',
-        noLinks: 'No links yet',
-        deleteLink: 'Delete',
-        // Advance in new project modal
-        addInitialAdvance: 'Add advance payment',
-        initialAdvanceAmount: 'Advance amount, $',
-        months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
-        monthsShort: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-    },
-    uk: {
-        loginSubtitle: 'Увійдіть щоб продовжити',
-        loginGoogleBtn: 'Увійти через Google',
-        loginSecured: 'Захищено Supabase',
-        nav3d: '3D Візуалізація',
-        navOther: 'Інші доходи',
-        navDesigners: 'Дизайнери',
-        navArchive: 'Архів',
-        navTrash: 'Кошик',
-        navStats: 'Статистика',
-        savedCloud: 'Збережено в хмарі',
-        saving: 'Збереження...',
-        saveError: 'Помилка збереження',
-        exportData: 'Експорт даних',
-        importData: 'Імпорт даних',
-        logout: 'Вийти',
-        h3d: '3D Візуалізація',
-        h3dSub: 'Управління проектами з 3D візуалізації',
-        newProject: 'Новий проект',
-        filters: 'Фільтри',
-        search: 'Пошук',
-        searchPlaceholder: 'Назва проекту...',
-        designer: 'Дизайнер',
-        allDesigners: 'Всі дизайнери',
-        status: 'Статус',
-        allStatuses: 'Всі статуси',
-        statusNone: 'Немає оплати',
-        statusAdvance: 'Є аванс',
-        statusPaid: 'Оплачено',
-        year: 'Рік',
-        allYears: 'Всі',
-        month: 'Місяць',
-        allMonths: 'Всі',
-        colDate: 'Дата',
-        colDesigner: 'Дизайнер',
-        colName: 'Назва',
-        colArea: 'Площа, м²',
-        colPrice: '$/м²',
-        colTotal: 'Сума, $',
-        colDebt: 'Борг, $',
-        colStatus: 'Статус',
-        colActions: 'Дії',
-        colDesc: 'Опис',
-        colAmountUah: 'Сума, ₴',
-        noProjects: 'Проектів поки немає',
-        noProjectsSub: 'Натисніть «Новий проект» щоб додати перший',
-        noRecords: 'Записів поки немає',
-        noDesigners: 'Дизайнерів поки немає',
-        archiveEmpty: 'Архів порожній',
-        trashEmpty: 'Кошик порожній',
-        sumProjects: 'Проектів',
-        sumTotal: 'Загальна сума',
-        sumAdvances: 'Отримано авансів',
-        sumDebt: 'Заборгованість',
-        hOther: 'Інші доходи',
-        hOtherSub: 'Додаткові джерела доходу',
-        newRecord: 'Новий запис',
-        hDesigners: 'Дизайнери',
-        hDesignersSub: 'Управління списком дизайнерів',
-        newDesigner: 'Новий дизайнер',
-        activeProjects: 'Активних проектів',
-        edit: 'Редагувати',
-        delete: 'Видалити',
-        noContacts: 'Без контактів',
-        hArchive: 'Архів',
-        hArchiveSub: 'Завершені та оплачені проекти',
-        unarchive: 'Розархівувати',
-        moveToTrash: 'В кошик',
-        hTrash: 'Кошик',
-        hTrashSub: 'Видалені проекти',
-        emptyTrash: 'Очистити кошик',
-        restore: 'Відновити',
-        deletePerm: 'Видалити назавжди',
-        hStats: 'Статистика',
-        hStatsSub: 'Аналітика та фінансові звіти',
-        tabGeneral: 'Загальна статистика',
-        tabMonthly: 'Деталі по місяцях',
-        incomeByMonth: 'Доходи по місяцях',
-        totalProjects: 'Всього проектів',
-        advancesReceived: '3D Аванси',
-        outstandingDebt: 'Заборгованість',
-        otherIncome: 'Інші доходи',
-        avgArea: 'Середня площа',
-        legend3d: '3D Аванси ($)',
-        legendOther: 'Інші (₴)',
-        selectYearMonth: 'Оберіть рік та місяць',
-        noDataPeriod: 'За обраний період даних немає',
-        advances3d: '3D Аванси',
-        editProject: 'Редагувати проект',
-        newProjectTitle: 'Новий проект',
-        startDate: 'Дата початку',
-        objectName: "Назва об'єкта",
-        objectNamePlaceholder: 'Назва проекту',
-        area: 'Площа, м²',
-        pricePerSqm: 'Ціна за м², $',
-        totalAmount: 'Загальна сума',
-        paymentStatus: 'Статус оплати',
-        cancel: 'Скасувати',
-        save: 'Зберегти',
-        confirm: 'Підтвердити',
-        editDesigner: 'Редагувати дизайнера',
-        newDesignerTitle: 'Новий дизайнер',
-        designerName: "Ім'я *",
-        designerContacts: 'Контакти',
-        designerContactsPlaceholder: 'Телефон, email тощо',
-        designerNamePlaceholder: "Введіть ім'я",
-        newAdvance: 'Новий авансовий платіж',
-        editAdvance: 'Редагувати аванс',
-        advanceDate: 'Дата *',
-        advanceAmount: 'Сума, $ *',
-        advanceComment: 'Коментар',
-        addAdvance: 'Додати аванс',
-        advancePayments: 'Авансові платежі',
-        noAdvances: 'Авансів немає',
-        saveChanges: 'Зберегти зміни',
-        paidDisplay: 'Оплачено',
-        debtDisplay: 'Заборгованість',
-        editRecord: 'Редагувати запис',
-        newRecordTitle: 'Новий дохід',
-        descLabel: 'Опис *',
-        descPlaceholder: 'Опис доходу',
-        amountUah: 'Сума, ₴ *',
-        confirmArchive: 'Відправити проект в архів?',
-        confirmTrash: 'Відправити в кошик?',
-        confirmDeletePerm: 'Видалити НАЗАВЖДИ?',
-        confirmEmptyTrash: 'Очистити весь кошик?',
-        confirmDeleteDesigner: 'Видалити цього дизайнера?',
-        confirmDeleteAdvance: 'Видалити цей аванс?',
-        confirmDeleteRecord: 'Видалити цей запис?',
-        confirmImport: 'Імпортувати дані? Поточні дані буде замінено!',
-        toastDesignerSaved: 'Дизайнера збережено',
-        toastDesignerDeleted: 'Дизайнера видалено',
-        toastDesignerHasProjects: 'Неможливо видалити: дизайнер має проекти',
-        toastProjectSaved: 'Проект збережено',
-        toastProjectUpdated: 'Проект оновлено',
-        toastArchived: 'Проект відправлено в архів',
-        toastUnarchived: 'Проект розархівовано',
-        toastTrashed: 'Проект в кошику',
-        toastRestored: 'Проект відновлено',
-        toastDeletedPerm: 'Видалено назавжди',
-        toastTrashEmptied: 'Кошик очищено',
-        toastAdvanceSaved: 'Аванс збережено',
-        toastAdvanceDeleted: 'Аванс видалено',
-        toastRecordSaved: 'Запис збережено',
-        toastRecordDeleted: 'Запис видалено',
-        toastExported: 'Дані експортовано',
-        toastImported: 'Дані імпортовано успішно',
-        toastFillRequired: 'Заповніть обов\'язкові поля',
-        toastFillAll: 'Заповніть всі поля',
-        toastFillDateAmount: 'Заповніть дату та суму',
-        toastInvalidFile: 'Помилка: невірний формат файлу',
-        toastDesignerNameRequired: "Введіть ім'я дизайнера",
-        toastAmountPositive: 'Сума має бути більше нуля',
-        // Deadline
-        deadline: 'Дедлайн',
-        deadlineOverdue: 'Прострочено',
-        deadlineSoon: 'Скоро',
-        deadlineToday: 'Сьогодні!',
-        daysLeft: 'д залишилось',
-        daysOverdue: 'д прострочено',
-        noDeadline: '—',
-        // Notes & Links
-        notesLinks: 'Нотатки та посилання',
-        notesLabel: 'Нотатки',
-        notesPlaceholder: 'Додайте нотатки до проєкту...',
-        linksLabel: 'Посилання',
-        addLink: 'Додати посилання',
-        linkDesc: 'Опис',
-        linkUrl: 'URL',
-        linkDescPlaceholder: 'напр. Google Drive',
-        linkUrlPlaceholder: 'https://...',
-        noLinks: 'Посилань поки немає',
-        deleteLink: 'Видалити',
-        // Advance in new project modal
-        addInitialAdvance: 'Додати авансовий платіж',
-        initialAdvanceAmount: 'Сума авансу, $',
-        months: ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'],
-        monthsShort: ['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'],
-    }
-};
-
-let currentLang = 'uk';
-function t(key) { return T[currentLang][key] || T['uk'][key] || key; }
-
-function setLang(lang) {
-    currentLang = lang;
-    // Update toggles
-    ['login-lang-uk','sidebar-lang-uk'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle('active', lang === 'uk');
-    });
-    ['login-lang-en','sidebar-lang-en'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle('active', lang === 'en');
-    });
-    // Update all data-t elements
-    document.querySelectorAll('[data-t]').forEach(el => {
-        const key = el.getAttribute('data-t');
-        if (T[lang][key] !== undefined) el.textContent = T[lang][key];
-    });
-    // Update placeholders
-    document.querySelectorAll('[data-tp]').forEach(el => {
-        const key = el.getAttribute('data-tp');
-        if (T[lang][key] !== undefined) el.placeholder = T[lang][key];
-    });
-    // Update dynamic selects
-    populateMonthSelects();
-    populateFilterYears();
-    updateDesignerSelects();
-    if (DB.settings) { DB.settings.lang = lang; saveData(); }
-    // Re-render current section
-    if (currentSection) {
-        const renders = {
-            '3d': renderProjects, other: renderOtherIncomes,
-            designers: renderDesigners, archive: renderArchive,
-            trash: renderTrash, stats: () => { populateStatsYears(); renderStats(); }
-        };
-        if (renders[currentSection]) renders[currentSection]();
-    }
-}
-
-function populateMonthSelects() {
-    const months = T[currentLang].months;
-    ['filter-3d-month','stats-monthly-month'].forEach(sid => {
-        const sel = document.getElementById(sid);
-        if (!sel) return;
-        const val = sel.value;
-        sel.innerHTML = `<option value="">${t('allMonths')}</option>`;
-        months.forEach((m, i) => { sel.innerHTML += `<option value="${i}">${m}</option>`; });
-        sel.value = val;
-    });
-}
+const MONTHS_UA = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
 
 // ====================================================================
 // DATA
 // ====================================================================
 const DB_DEFAULTS = {
     projects: [], designers: [], otherIncomes: [],
-    settings: { theme: 'light', lang: 'en' }
+    settings: { theme: 'light' }
 };
 let DB = { ...DB_DEFAULTS };
 let currentUserId = null;
@@ -1091,17 +643,14 @@ async function onLogin(user) {
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('app').classList.remove('hidden');
         document.getElementById('app').classList.add('flex');
-        // Apply saved theme and lang
         initTheme();
-        if (DB.settings.lang) { currentLang = DB.settings.lang; }
-        setLang(currentLang);
         populateFilterYears();
         populateMonthSelects();
         updateDesignerSelects();
         renderProjects();
     } catch (e) {
         console.error('onLogin error:', e);
-        showLoginError('Login error: ' + e.message);
+        showLoginError('Помилка входу: ' + e.message);
     }
 }
 
@@ -1113,9 +662,9 @@ function setSaveStatus(status, detail) {
     const label = document.getElementById('save-status-label');
     if (!dot) return;
     const statuses = {
-        saving: ['bg-yellow-500 saving-dot', t('saving')],
-        saved:  ['bg-green-500', t('savedCloud')],
-        error:  ['bg-red-500', t('saveError')]
+        saving: ['bg-yellow-500 saving-dot', 'Збереження...'],
+        saved:  ['bg-green-500', 'Збережено в хмарі'],
+        error:  ['bg-red-500', 'Помилка збереження']
     };
     const [cls, txt] = statuses[status] || statuses.saved;
     dot.className = `w-2 h-2 rounded-full shrink-0 ${cls}`;
@@ -1133,7 +682,7 @@ async function loadFromSupabase() {
         if (!DB.projects) DB.projects = [];
         if (!DB.designers) DB.designers = [];
         if (!DB.otherIncomes) DB.otherIncomes = [];
-        if (!DB.settings) DB.settings = { theme: 'light', lang: 'en' };
+        if (!DB.settings) DB.settings = { theme: 'light' };
     } catch (e) { console.warn('loadFromSupabase:', e.message); }
 }
 
@@ -1142,8 +691,6 @@ function saveData() {
     setSaveStatus('saving');
     saveTimer = setTimeout(() => _doSave(0), 800);
 }
-
-async function executeSave() { await _doSave(0); }
 
 async function _doSave(retryCount) {
     if (retryCount === 0) {
@@ -1309,9 +856,6 @@ let confirmCallback = null;
 function showConfirm(text, callback) {
     document.getElementById('confirm-text').textContent = text;
     document.getElementById('confirm-modal').classList.remove('hidden');
-    // Update confirm/cancel button labels
-    document.querySelector('#confirm-modal [data-t="cancel"]').textContent = t('cancel');
-    document.querySelector('#confirm-modal [data-t="confirm"]').textContent = t('confirm');
     confirmCallback = callback;
 }
 function confirmAction(yes) {
@@ -1341,11 +885,11 @@ function deadlineBadgeHtml(p) {
     const info = getDeadlineInfo(p);
     if (!info) return `<span class="text-gray-300 dark:text-gray-600 text-xs">—</span>`;
     const { diff } = info;
-    if (diff < 0) return `<span class="badge deadline-overdue deadline-pulse">⚠ ${Math.abs(diff)} ${t('daysOverdue')}</span>`;
-    if (diff === 0) return `<span class="badge deadline-overdue deadline-pulse">🔥 ${t('deadlineToday')}</span>`;
-    if (diff <= 3) return `<span class="badge deadline-soon">⏰ ${diff} ${t('daysLeft')}</span>`;
-    if (diff <= 7) return `<span class="badge deadline-soon">${diff} ${t('daysLeft')}</span>`;
-    return `<span class="badge deadline-ok">${diff} ${t('daysLeft')}</span>`;
+    if (diff < 0) return `<span class="badge deadline-overdue deadline-pulse">⚠ ${Math.abs(diff)} д прострочено</span>`;
+    if (diff === 0) return `<span class="badge deadline-overdue deadline-pulse">🔥 Сьогодні!</span>`;
+    if (diff <= 3) return `<span class="badge deadline-soon">⏰ ${diff} д залишилось</span>`;
+    if (diff <= 7) return `<span class="badge deadline-soon">${diff} д залишилось</span>`;
+    return `<span class="badge deadline-ok">${diff} д залишилось</span>`;
 }
 
 function inputClass() {
@@ -1368,13 +912,13 @@ function renderDesigners() {
                 <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold">${d.name.charAt(0).toUpperCase()}</div>
                 <div class="flex-1 min-w-0">
                     <p class="font-semibold truncate">${d.name}</p>
-                    <p class="text-xs text-gray-400">${d.contacts || t('noContacts')}</p>
+                    <p class="text-xs text-gray-400">${d.contacts || 'Без контактів'}</p>
                 </div>
             </div>
-            <p class="text-xs text-gray-500 mb-4">${t('activeProjects')}: <span class="font-semibold">${cnt}</span></p>
+            <p class="text-xs text-gray-500 mb-4">Активних проектів: <span class="font-semibold">${cnt}</span></p>
             <div class="flex gap-2">
-                <button onclick="openDesignerModal('${d.id}')" class="flex-1 text-xs py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors font-semibold">${t('edit')}</button>
-                <button onclick="deleteDesigner('${d.id}')" class="text-xs py-1.5 px-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors font-semibold">${t('delete')}</button>
+                <button onclick="openDesignerModal('${d.id}')" class="flex-1 text-xs py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors font-semibold">Редагувати</button>
+                <button onclick="deleteDesigner('${d.id}')" class="text-xs py-1.5 px-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors font-semibold">Видалити</button>
             </div>
         </div>`;
     }).join('');
@@ -1384,43 +928,47 @@ function renderDesigners() {
 function openDesignerModal(id = null) {
     const d = id ? DB.designers.find(x => x.id === id) : null;
     openModal(`<div class="p-6">
-        <h3 class="text-lg font-bold mb-5">${d ? t('editDesigner') : t('newDesignerTitle')}</h3>
+        <h3 class="text-lg font-bold mb-5">${d ? 'Редагувати дизайнера' : 'Новий дизайнер'}</h3>
         <div class="space-y-4">
-            <div><label class="${labelClass()}">${t('designerName')}</label>
-                <input id="designer-name" value="${d ? d.name : ''}" class="${inputClass()}" placeholder="${t('designerNamePlaceholder')}"></div>
-            <div><label class="${labelClass()}">${t('designerContacts')}</label>
-                <input id="designer-contacts" value="${d ? (d.contacts || '') : ''}" class="${inputClass()}" placeholder="${t('designerContactsPlaceholder')}"></div>
+            <div><label class="${labelClass()}">Ім'я *</label>
+                <input id="designer-name" value="${d ? d.name : ''}" class="${inputClass()}" placeholder="Введіть ім'я"></div>
+            <div><label class="${labelClass()}">Контакти</label>
+                <input id="designer-contacts" value="${d ? (d.contacts || '') : ''}" class="${inputClass()}" placeholder="Телефон, email тощо"></div>
         </div>
         <div class="flex gap-3 mt-6">
-            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">${t('cancel')}</button>
-            <button onclick="saveDesigner('${id || ''}')" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">${t('save')}</button>
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">Скасувати</button>
+            <button onclick="saveDesigner('${id || ''}')" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">Зберегти</button>
         </div>
     </div>`);
 }
 function saveDesigner(id) {
     const name = document.getElementById('designer-name').value.trim();
-    if (!name) { showToast(t('toastDesignerNameRequired'), 'error'); return; }
+    if (!name) { showToast('Введіть ім\'я дизайнера', 'error'); return; }
     if (id) {
         const d = DB.designers.find(x => x.id === id);
         if (d) { d.name = name; d.contacts = document.getElementById('designer-contacts').value.trim(); }
     } else {
         DB.designers.push({ id: uuid(), name, contacts: document.getElementById('designer-contacts').value.trim() });
     }
-    saveData(); closeModal(); renderDesigners(); showToast(t('toastDesignerSaved'));
+    saveData(); closeModal(); renderDesigners(); showToast('Дизайнера збережено');
 }
 function deleteDesigner(id) {
-    if (DB.projects.some(p => p.designerId === id && !p.deleted)) { showToast(t('toastDesignerHasProjects'), 'error'); return; }
-    showConfirm(t('confirmDeleteDesigner'), () => {
+    if (DB.projects.some(p => p.designerId === id && !p.deleted)) { showToast('Неможливо видалити: дизайнер має проекти', 'error'); return; }
+    showConfirm('Видалити цього дизайнера?', () => {
         DB.designers = DB.designers.filter(x => x.id !== id);
-        saveData(); renderDesigners(); showToast(t('toastDesignerDeleted'));
+        saveData(); renderDesigners(); showToast('Дизайнера видалено');
     });
+}
+function populateMonthSelects() {
+    const options = '<option value="">Всі</option>' + MONTHS_UA.map((m, i) => `<option value="${i}">${m}</option>`).join('');
+    ['filter-3d-month', 'stats-monthly-month'].forEach(id => { document.getElementById(id).innerHTML = options; });
 }
 function updateDesignerSelects() {
     ['filter-3d-designer', 'project-designer', 'detail-designer'].forEach(sid => {
         const sel = document.getElementById(sid);
         if (!sel) return;
         const val = sel.value;
-        sel.innerHTML = sid.startsWith('filter') ? `<option value="">${t('allDesigners')}</option>` : `<option value="">${t('designer')}</option>`;
+        sel.innerHTML = sid.startsWith('filter') ? `<option value="">Всі дизайнери</option>` : `<option value="">Дизайнер</option>`;
         DB.designers.forEach(d => { sel.innerHTML += `<option value="${d.id}">${d.name}</option>`; });
         sel.value = val;
     });
@@ -1457,6 +1005,7 @@ function renderProjects() {
             case 'area':     va = a.area; vb = b.area; break;
             case 'price':    va = a.pricePerSqm; vb = b.pricePerSqm; break;
             case 'total':    va = a.total; vb = b.total; break;
+            case 'advance':  va = calcAdvancesSum(a); vb = calcAdvancesSum(b); break;
             case 'debt':     va = calcDebt(a); vb = calcDebt(b); break;
             case 'deadline': va = a.deadline ? new Date(a.deadline) : new Date('9999'); vb = b.deadline ? new Date(b.deadline) : new Date('9999'); break;
             default:         va = a.date; vb = b.date;
@@ -1474,36 +1023,37 @@ function renderProjects() {
     const totalAdvances = projects.reduce((s, p) => s + calcAdvancesSum(p), 0);
     const totalDebt = projects.reduce((s, p) => s + calcDebt(p), 0);
     document.getElementById('projects-summary').innerHTML = `
-        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500 dark:text-gray-400">${t('sumProjects')}</p><p class="text-xl font-bold mt-1">${projects.length}</p></div>
-        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500 dark:text-gray-400">${t('sumTotal')}</p><p class="text-xl font-bold mt-1">$${fmt(totalSum)}</p></div>
-        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500 dark:text-gray-400">${t('sumAdvances')}</p><p class="text-xl font-bold mt-1 text-green-600">$${fmt(totalAdvances)}</p></div>
-        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500 dark:text-gray-400">${t('sumDebt')}</p><p class="text-xl font-bold mt-1 text-red-600">$${fmt(totalDebt)}</p></div>
+        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500 dark:text-gray-400">Проектів</p><p class="text-xl font-bold mt-1">${projects.length}</p></div>
+        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500 dark:text-gray-400">Загальна сума</p><p class="text-xl font-bold mt-1">$${fmt(totalSum)}</p></div>
+        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500 dark:text-gray-400">Отримано авансів</p><p class="text-xl font-bold mt-1 text-green-600">$${fmt(totalAdvances)}</p></div>
+        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500 dark:text-gray-400">Заборгованість</p><p class="text-xl font-bold mt-1 text-red-600">$${fmt(totalDebt)}</p></div>
     `;
 
     updateFilterBadge();
 
     if (!projects.length) { tbody.innerHTML = ''; empty.classList.remove('hidden'); document.getElementById('projects-cards').innerHTML = ''; populateFilterYears(); return; }
     empty.classList.add('hidden');
-    const statusLabels = { none: t('statusNone'), advance: t('statusAdvance'), paid: t('statusPaid') };
+    const statusLabels = { none: 'Немає оплати', advance: 'Є аванс', paid: 'Оплачено' };
     const statusClasses = { none: 'status-none', advance: 'status-advance', paid: 'status-paid' };
     tbody.innerHTML = projects.map(p => {
         const debt = calcDebt(p);
         return `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/40 transition-colors">
-            <td class="px-4 py-3 whitespace-nowrap text-sm">${new Date(p.date).toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-GB')}</td>
+            <td class="px-4 py-3 whitespace-nowrap text-sm">${new Date(p.date).toLocaleDateString('uk-UA')}</td>
             <td class="px-4 py-3 text-sm">${getDesignerName(p.designerId)}</td>
             <td class="px-4 py-3 font-medium text-sm">${p.name}</td>
             <td class="px-4 py-3 text-right text-sm">${fmt(p.area)}</td>
             <td class="px-4 py-3 text-right text-sm">${fmt(p.pricePerSqm)}</td>
             <td class="px-4 py-3 text-right font-semibold text-sm">$${fmt(p.total)}</td>
+            <td class="px-4 py-3 text-right font-semibold text-sm">$${fmt(calcAdvancesSum(p))}</td>
             <td class="px-4 py-3 text-right font-semibold text-sm ${debt > 0 ? 'text-red-600' : 'text-green-600'}">$${fmt(debt)}</td>
             <td class="px-4 py-3 text-center">${deadlineBadgeHtml(p)}</td>
             <td class="px-4 py-3 text-center"><span class="badge ${statusClasses[p.status]}">${statusLabels[p.status]}</span></td>
             <td class="px-4 py-3 text-center">
                 <div class="flex gap-1 justify-center">
-                    <button onclick="openProjectDetails('${p.id}')" class="p-1.5 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 text-indigo-500 transition-colors" title="Details">
+                    <button onclick="openProjectDetails('${p.id}')" class="p-1.5 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 text-indigo-500 transition-colors" title="Деталі">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                     </button>
-                    ${p.status === 'paid' ? `<button onclick="archiveProject('${p.id}')" class="p-1.5 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-900/30 text-amber-500 transition-colors" title="${t('hArchive')}">
+                    ${p.status === 'paid' ? `<button onclick="archiveProject('${p.id}')" class="p-1.5 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-900/30 text-amber-500 transition-colors" title="Архів">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
                     </button>` : ''}
                 </div>
@@ -1521,31 +1071,22 @@ function renderProjects() {
                 <div class="flex items-start justify-between gap-2 mb-2">
                     <div class="flex-1 min-w-0">
                         <p class="font-semibold text-base leading-tight truncate">${p.name}</p>
-                        <p class="text-xs text-gray-400 mt-0.5">${getDesignerName(p.designerId)} · ${new Date(p.date).toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-GB')}</p>
+                        <p class="text-xs text-gray-400 mt-0.5">${getDesignerName(p.designerId)} · ${new Date(p.date).toLocaleDateString('uk-UA')} · ${fmt(p.area)} м²</p>
                     </div>
                     <span class="badge ${statusClasses[p.status]} shrink-0">${statusLabels[p.status]}</span>
                 </div>
-                <div class="flex items-center gap-3 mt-3">
-                    <div class="flex-1">
-                        <p class="text-xs text-gray-400">${t('colTotal')}</p>
-                        <p class="font-bold text-base">$${fmt(p.total)}</p>
-                    </div>
-                    <div class="flex-1">
-                        <p class="text-xs text-gray-400">${t('colDebt')}</p>
-                        <p class="font-bold text-base ${debt > 0 ? 'text-red-600' : 'text-green-600'}">$${fmt(debt)}</p>
-                    </div>
-                    <div class="flex-1 text-right">
-                        <p class="text-xs text-gray-400">${t('colArea')}</p>
-                        <p class="text-sm font-medium">${fmt(p.area)} m²</p>
-                    </div>
+                <div class="grid grid-cols-3 gap-3 mt-3">
+                    <div><p class="text-xs text-gray-400">Сума, $</p><p class="font-bold text-sm">$${fmt(p.total)}</p></div>
+                    <div><p class="text-xs text-gray-400">Аванс, $</p><p class="font-bold text-sm">$${fmt(calcAdvancesSum(p))}</p></div>
+                    <div><p class="text-xs text-gray-400">Борг, $</p><p class="font-bold text-sm ${debt > 0 ? 'text-red-600' : 'text-green-600'}">$${fmt(debt)}</p></div>
                 </div>
                 ${dlHtml ? `<div class="mt-2">${dlHtml}</div>` : ''}
                 <div class="mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
                     <span class="text-xs text-indigo-500 font-semibold flex items-center gap-1">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                        ${t('colActions')}
+                        Дії
                     </span>
-                    ${p.status === 'paid' ? `<button onclick="event.stopPropagation();archiveProject('${p.id}')" class="text-xs px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-600 font-semibold">${t('hArchive')}</button>` : ''}
+                    ${p.status === 'paid' ? `<button onclick="event.stopPropagation();archiveProject('${p.id}')" class="text-xs px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-600 font-semibold">Архів</button>` : ''}
                 </div>
             </div>`;
         }).join('');
@@ -1573,7 +1114,7 @@ function populateFilterYears() {
         const sel = document.getElementById(sid);
         if (!sel) return;
         const val = sel.value;
-        sel.innerHTML = `<option value="">${t('allYears')}</option>`;
+        sel.innerHTML = `<option value="">Всі</option>`;
         sorted.forEach(y => { sel.innerHTML += `<option value="${y}">${y}</option>`; });
         sel.value = val;
     });
@@ -1583,55 +1124,55 @@ function openProjectModal(id = null) {
     const p = id ? DB.projects.find(x => x.id === id) : null;
     const designerOptions = DB.designers.map(d => `<option value="${d.id}" ${p && p.designerId === d.id ? 'selected' : ''}>${d.name}</option>`).join('');
     openModal(`<div class="p-6">
-        <h3 class="text-lg font-bold mb-5">${p ? t('editProject') : t('newProjectTitle')}</h3>
+        <h3 class="text-lg font-bold mb-5">${p ? 'Редагувати проект' : 'Новий проект'}</h3>
         <div class="space-y-4">
             <div class="grid grid-cols-2 gap-3">
-                <div><label class="${labelClass()}">${t('startDate')} *</label>
+                <div><label class="${labelClass()}">Дата початку *</label>
                     <input type="date" id="project-date" value="${p ? p.date : new Date().toISOString().split('T')[0]}" class="${inputClass()}"></div>
-                <div><label class="${labelClass()}">${t('deadline')}</label>
+                <div><label class="${labelClass()}">Дедлайн</label>
                     <input type="date" id="project-deadline" value="${p && p.deadline ? p.deadline : ''}" class="${inputClass()}"></div>
             </div>
-            <div><label class="${labelClass()}">${t('designer')} *</label>
+            <div><label class="${labelClass()}">Дизайнер *</label>
                 <select id="project-designer" class="${inputClass()}">
-                    <option value="">${t('designer')}</option>${designerOptions}</select></div>
-            <div><label class="${labelClass()}">${t('objectName')} *</label>
-                <input id="project-name" value="${p ? p.name : ''}" class="${inputClass()}" placeholder="${t('objectNamePlaceholder')}"></div>
+                    <option value="">Дизайнер</option>${designerOptions}</select></div>
+            <div><label class="${labelClass()}">Назва об'єкта *</label>
+                <input id="project-name" value="${p ? p.name : ''}" class="${inputClass()}" placeholder="Назва проекту"></div>
             <div class="grid grid-cols-2 gap-3">
-                <div><label class="${labelClass()}">${t('area')}</label>
+                <div><label class="${labelClass()}">Площа, м²</label>
                     <input type="number" step="0.01" id="project-area" value="${p ? p.area : ''}" oninput="calcProjectTotal()" class="${inputClass()}" placeholder="0.00"></div>
-                <div><label class="${labelClass()}">${t('pricePerSqm')}</label>
+                <div><label class="${labelClass()}">Ціна за м², $</label>
                     <input type="number" step="0.01" id="project-price" value="${p ? p.pricePerSqm : ''}" oninput="calcProjectTotal()" class="${inputClass()}" placeholder="0.00"></div>
             </div>
             <div class="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl p-4 text-center border border-indigo-100 dark:border-indigo-800">
-                <p class="text-xs text-gray-500 mb-1">${t('totalAmount')}</p>
+                <p class="text-xs text-gray-500 mb-1">Загальна сума</p>
                 <p class="text-2xl font-bold text-indigo-600 dark:text-indigo-400" id="project-total-display">$${p ? fmt(p.total) : '0.00'}</p>
             </div>
-            <div><label class="${labelClass()}">${t('paymentStatus')}</label>
+            <div><label class="${labelClass()}">Статус оплати</label>
                 <select id="project-status" class="${inputClass()}">
-                    <option value="none" ${p && p.status === 'none' ? 'selected' : ''}>${t('statusNone')}</option>
-                    <option value="advance" ${p && p.status === 'advance' ? 'selected' : ''}>${t('statusAdvance')}</option>
-                    <option value="paid" ${p && p.status === 'paid' ? 'selected' : ''}>${t('statusPaid')}</option>
+                    <option value="none" ${p && p.status === 'none' ? 'selected' : ''}>Немає оплати</option>
+                    <option value="advance" ${p && p.status === 'advance' ? 'selected' : ''}>Є аванс</option>
+                    <option value="paid" ${p && p.status === 'paid' ? 'selected' : ''}>Оплачено</option>
                 </select></div>
             ${!p ? `<div class="border border-dashed border-indigo-200 dark:border-indigo-800 rounded-xl p-4 bg-indigo-50/50 dark:bg-indigo-900/10">
                 <label class="flex items-center gap-2 cursor-pointer mb-3">
                     <input type="checkbox" id="project-has-advance" onchange="toggleInitialAdvance()" class="w-4 h-4 rounded accent-indigo-600">
-                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">${t('addInitialAdvance')}</span>
+                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Додати авансовий платіж</span>
                 </label>
                 <div id="initial-advance-block" class="hidden space-y-3">
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelClass()}">${t('advanceDate')}</label>
+                        <div><label class="${labelClass()}">Дата *</label>
                             <input type="date" id="project-advance-date" value="${new Date().toISOString().split('T')[0]}" class="${inputClass()}"></div>
-                        <div><label class="${labelClass()}">${t('initialAdvanceAmount')}</label>
+                        <div><label class="${labelClass()}">Сума авансу, $</label>
                             <input type="number" step="0.01" id="project-advance-amount" class="${inputClass()}" placeholder="0.00"></div>
                     </div>
-                    <div><label class="${labelClass()}">${t('advanceComment')}</label>
+                    <div><label class="${labelClass()}">Коментар</label>
                         <input id="project-advance-comment" class="${inputClass()}" placeholder="..."></div>
                 </div>
             </div>` : ''}
         </div>
         <div class="flex gap-3 mt-6">
-            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">${t('cancel')}</button>
-            <button onclick="saveProject('${id || ''}')" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">${t('save')}</button>
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">Скасувати</button>
+            <button onclick="saveProject('${id || ''}')" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">Зберегти</button>
         </div>
     </div>`);
 }
@@ -1653,7 +1194,7 @@ function saveProject(id) {
     const area = parseFloat(document.getElementById('project-area').value) || 0;
     const pricePerSqm = parseFloat(document.getElementById('project-price').value) || 0;
     const status = document.getElementById('project-status').value;
-    if (!date || !designerId || !name) { showToast(t('toastFillRequired'), 'error'); return; }
+    if (!date || !designerId || !name) { showToast('Заповніть обов\'язкові поля', 'error'); return; }
     const total = parseFloat((area * pricePerSqm).toFixed(2));
     if (id) {
         const p = DB.projects.find(x => x.id === id);
@@ -1675,7 +1216,7 @@ function saveProject(id) {
         }
         DB.projects.push({ id: uuid(), date, deadline, designerId, name, area, pricePerSqm, total, status: finalStatus, advances, notes: '', links: [], archived: false, deleted: false });
     }
-    saveData(); closeModal(); renderProjects(); showToast(t('toastProjectSaved'));
+    saveData(); closeModal(); renderProjects(); showToast('Проект збережено');
 }
 
 // ====================================================================
@@ -1693,23 +1234,23 @@ function openProjectDetails(id) {
     if (p.advances && p.advances.length) {
         advancesHtml = p.advances.map((a, i) => `
             <div class="flex items-center gap-2 py-2.5 border-b border-gray-100 dark:border-gray-800 last:border-0">
-                <span class="text-sm text-gray-500 shrink-0">${new Date(a.date).toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-GB')}</span>
+                <span class="text-sm text-gray-500 shrink-0">${new Date(a.date).toLocaleDateString('uk-UA')}</span>
                 <span class="text-sm font-bold text-green-600">$${fmt(a.amount)}</span>
                 <span class="text-xs text-gray-400 flex-1 truncate">${a.comment || ''}</span>
                 <button onclick="editAdvance('${p.id}',${i})" class="p-1 text-indigo-400 hover:text-indigo-600 transition-colors"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
                 <button onclick="deleteAdvance('${p.id}',${i})" class="p-1 text-red-400 hover:text-red-600 transition-colors"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
             </div>`).join('');
     } else {
-        advancesHtml = `<p class="text-gray-400 text-sm py-4 text-center">${t('noAdvances')}</p>`;
+        advancesHtml = `<p class="text-gray-400 text-sm py-4 text-center">Авансів немає</p>`;
     }
 
     // Deadline info
     const dlInfo = getDeadlineInfo(p);
     let deadlineAlert = '';
     if (dlInfo) {
-        if (dlInfo.diff < 0) deadlineAlert = `<div class="flex items-center gap-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl px-3 py-2 mb-3"><span class="text-red-500 text-lg">⚠️</span><span class="text-sm font-semibold text-red-600 dark:text-red-400">${t('deadlineOverdue')}: ${Math.abs(dlInfo.diff)} ${t('daysOverdue')}</span></div>`;
-        else if (dlInfo.diff === 0) deadlineAlert = `<div class="flex items-center gap-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl px-3 py-2 mb-3"><span class="text-red-500 text-lg">🔥</span><span class="text-sm font-semibold text-red-600 dark:text-red-400">${t('deadlineToday')}</span></div>`;
-        else if (dlInfo.diff <= 3) deadlineAlert = `<div class="flex items-center gap-2 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl px-3 py-2 mb-3"><span class="text-amber-500 text-lg">⏰</span><span class="text-sm font-semibold text-amber-600 dark:text-amber-400">${dlInfo.diff} ${t('daysLeft')}</span></div>`;
+        if (dlInfo.diff < 0) deadlineAlert = `<div class="flex items-center gap-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl px-3 py-2 mb-3"><span class="text-red-500 text-lg">⚠️</span><span class="text-sm font-semibold text-red-600 dark:text-red-400">Прострочено: ${Math.abs(dlInfo.diff)} д прострочено</span></div>`;
+        else if (dlInfo.diff === 0) deadlineAlert = `<div class="flex items-center gap-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl px-3 py-2 mb-3"><span class="text-red-500 text-lg">🔥</span><span class="text-sm font-semibold text-red-600 dark:text-red-400">Сьогодні!</span></div>`;
+        else if (dlInfo.diff <= 3) deadlineAlert = `<div class="flex items-center gap-2 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl px-3 py-2 mb-3"><span class="text-amber-500 text-lg">⏰</span><span class="text-sm font-semibold text-amber-600 dark:text-amber-400">${dlInfo.diff} д залишилось</span></div>`;
     }
 
     // Links HTML
@@ -1723,7 +1264,7 @@ function openProjectDetails(id) {
                 </div>
                 <button onclick="deleteProjectLink('${p.id}',${i})" class="p-1 text-red-400 hover:text-red-600 transition-colors shrink-0"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
             </div>`).join('')
-        : `<p class="text-gray-400 text-sm py-2 text-center">${t('noLinks')}</p>`;
+        : `<p class="text-gray-400 text-sm py-2 text-center">Посилань поки немає</p>`;
 
     document.getElementById('detail-modal-content').innerHTML = `
         <div class="p-6">
@@ -1736,52 +1277,52 @@ function openProjectDetails(id) {
             ${deadlineAlert}
             <div class="space-y-3 mb-6">
                 <div class="grid grid-cols-2 gap-3">
-                    <div><label class="block text-xs font-medium text-gray-500 mb-1">${t('startDate')}</label>
+                    <div><label class="block text-xs font-medium text-gray-500 mb-1">Дата початку</label>
                         <input type="date" id="detail-date" value="${p.date}" class="${inputClass()}"></div>
-                    <div><label class="block text-xs font-medium text-gray-500 mb-1">${t('deadline')}</label>
+                    <div><label class="block text-xs font-medium text-gray-500 mb-1">Дедлайн</label>
                         <input type="date" id="detail-deadline" value="${p.deadline || ''}" class="${inputClass()}"></div>
                 </div>
-                <div><label class="block text-xs font-medium text-gray-500 mb-1">${t('designer')}</label>
+                <div><label class="block text-xs font-medium text-gray-500 mb-1">Дизайнер</label>
                     <select id="detail-designer" class="${inputClass()}">${designerOptions}</select></div>
-                <div><label class="block text-xs font-medium text-gray-500 mb-1">${t('objectName')}</label>
+                <div><label class="block text-xs font-medium text-gray-500 mb-1">Назва об'єкта</label>
                     <input id="detail-name" value="${p.name}" class="${inputClass()}"></div>
                 <div class="grid grid-cols-3 gap-3">
-                    <div><label class="block text-xs font-medium text-gray-500 mb-1">${t('area')}</label>
+                    <div><label class="block text-xs font-medium text-gray-500 mb-1">Площа, м²</label>
                         <input type="number" step="0.01" id="detail-area" value="${p.area}" oninput="calcDetailTotal()" class="${inputClass()}"></div>
-                    <div><label class="block text-xs font-medium text-gray-500 mb-1">${t('pricePerSqm')}</label>
+                    <div><label class="block text-xs font-medium text-gray-500 mb-1">Ціна за м², $</label>
                         <input type="number" step="0.01" id="detail-price" value="${p.pricePerSqm}" oninput="calcDetailTotal()" class="${inputClass()}"></div>
-                    <div><label class="block text-xs font-medium text-gray-500 mb-1">${t('paymentStatus')}</label>
+                    <div><label class="block text-xs font-medium text-gray-500 mb-1">Статус оплати</label>
                         <select id="detail-status" class="${inputClass()}">
-                            <option value="none" ${p.status === 'none' ? 'selected' : ''}>${t('statusNone')}</option>
-                            <option value="advance" ${p.status === 'advance' ? 'selected' : ''}>${t('statusAdvance')}</option>
-                            <option value="paid" ${p.status === 'paid' ? 'selected' : ''}>${t('statusPaid')}</option>
+                            <option value="none" ${p.status === 'none' ? 'selected' : ''}>Немає оплати</option>
+                            <option value="advance" ${p.status === 'advance' ? 'selected' : ''}>Є аванс</option>
+                            <option value="paid" ${p.status === 'paid' ? 'selected' : ''}>Оплачено</option>
                         </select></div>
                 </div>
                 <div class="grid grid-cols-3 gap-3">
                     <div class="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl p-3 text-center">
-                        <p class="text-xs text-gray-500">${t('totalAmount')}</p>
+                        <p class="text-xs text-gray-500">Загальна сума</p>
                         <p class="text-lg font-bold text-indigo-600 dark:text-indigo-400" id="detail-total-display">$${fmt(p.total)}</p>
                     </div>
                     <div class="bg-green-50 dark:bg-green-900/20 rounded-xl p-3 text-center">
-                        <p class="text-xs text-gray-500">${t('paidDisplay')}</p>
+                        <p class="text-xs text-gray-500">Оплачено</p>
                         <p class="text-lg font-bold text-green-600" id="detail-paid-display">$${fmt(advSum)}</p>
                     </div>
                     <div class="bg-red-50 dark:bg-red-900/20 rounded-xl p-3 text-center">
-                        <p class="text-xs text-gray-500">${t('debtDisplay')}</p>
+                        <p class="text-xs text-gray-500">Заборгованість</p>
                         <p class="text-lg font-bold text-red-600" id="detail-debt-display">$${fmt(debt)}</p>
                     </div>
                 </div>
-                <button onclick="saveProjectDetails('${p.id}')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">${t('saveChanges')}</button>
-                <button onclick="deleteProject('${p.id}')" class="w-full py-2 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 text-sm font-semibold transition-colors">${t('delete')}</button>
+                <button onclick="saveProjectDetails('${p.id}')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">Зберегти зміни</button>
+                <button onclick="deleteProject('${p.id}')" class="w-full py-2 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 text-sm font-semibold transition-colors">Видалити</button>
             </div>
 
             <!-- ADVANCES -->
             <div class="border-t border-gray-100 dark:border-gray-700 pt-4 mb-4">
                 <div class="flex items-center justify-between mb-3">
-                    <h4 class="font-semibold text-sm">${t('advancePayments')}</h4>
+                    <h4 class="font-semibold text-sm">Авансові платежі</h4>
                     <button onclick="addAdvance('${p.id}')" class="inline-flex items-center gap-1 text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 font-semibold">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                        ${t('addAdvance')}
+                        Додати аванс
                     </button>
                 </div>
                 <div id="advances-list">${advancesHtml}</div>
@@ -1789,18 +1330,18 @@ function openProjectDetails(id) {
 
             <!-- NOTES & LINKS -->
             <div class="border-t border-gray-100 dark:border-gray-700 pt-4">
-                <h4 class="font-semibold text-sm mb-3">${t('notesLinks')}</h4>
+                <h4 class="font-semibold text-sm mb-3">Нотатки та посилання</h4>
                 <div class="mb-4">
-                    <label class="block text-xs font-medium text-gray-500 mb-1">${t('notesLabel')}</label>
-                    <textarea id="detail-notes" rows="3" class="${inputClass()} resize-none" placeholder="${t('notesPlaceholder')}">${p.notes || ''}</textarea>
-                    <button onclick="saveProjectNotes('${p.id}')" class="mt-2 text-xs px-3 py-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-200 font-semibold transition-colors">${t('save')}</button>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">Нотатки</label>
+                    <textarea id="detail-notes" rows="3" class="${inputClass()} resize-none" placeholder="Додайте нотатки до проєкту...">${p.notes || ''}</textarea>
+                    <button onclick="saveProjectNotes('${p.id}')" class="mt-2 text-xs px-3 py-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-200 font-semibold transition-colors">Зберегти</button>
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-2">
-                        <label class="block text-xs font-medium text-gray-500">${t('linksLabel')}</label>
+                        <label class="block text-xs font-medium text-gray-500">Посилання</label>
                         <button onclick="openAddLinkModal('${p.id}')" class="inline-flex items-center gap-1 text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 font-semibold">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                            ${t('addLink')}
+                            Додати посилання
                         </button>
                     </div>
                     <div id="links-list">${linksHtml}</div>
@@ -1827,68 +1368,68 @@ function saveProjectDetails(id) {
     p.pricePerSqm = parseFloat(document.getElementById('detail-price').value) || 0;
     p.total = parseFloat((p.area * p.pricePerSqm).toFixed(2));
     p.status = document.getElementById('detail-status').value;
-    saveData(); openProjectDetails(id); renderProjects(); showToast(t('toastProjectUpdated'));
+    saveData(); openProjectDetails(id); renderProjects(); showToast('Проект оновлено');
 }
 function saveProjectNotes(id) {
     const p = DB.projects.find(x => x.id === id);
     if (!p) return;
     p.notes = document.getElementById('detail-notes').value;
-    saveData(); showToast(t('toastProjectUpdated'));
+    saveData(); showToast('Проект оновлено');
 }
 function openAddLinkModal(projectId) {
     openModal(`<div class="p-6">
-        <h3 class="text-lg font-bold mb-5">${t('addLink')}</h3>
+        <h3 class="text-lg font-bold mb-5">Додати посилання</h3>
         <div class="space-y-4">
-            <div><label class="${labelClass()}">${t('linkDesc')}</label>
-                <input id="link-desc" class="${inputClass()}" placeholder="${t('linkDescPlaceholder')}"></div>
-            <div><label class="${labelClass()}">${t('linkUrl')} *</label>
-                <input id="link-url" class="${inputClass()}" placeholder="${t('linkUrlPlaceholder')}" type="url"></div>
+            <div><label class="${labelClass()}">Опис</label>
+                <input id="link-desc" class="${inputClass()}" placeholder="напр. Google Drive"></div>
+            <div><label class="${labelClass()}">URL *</label>
+                <input id="link-url" class="${inputClass()}" placeholder="https://..." type="url"></div>
         </div>
         <div class="flex gap-3 mt-6">
-            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">${t('cancel')}</button>
-            <button onclick="saveProjectLink('${projectId}')" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">${t('save')}</button>
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">Скасувати</button>
+            <button onclick="saveProjectLink('${projectId}')" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">Зберегти</button>
         </div>
     </div>`);
 }
 function saveProjectLink(projectId) {
     const url = document.getElementById('link-url').value.trim();
     const desc = document.getElementById('link-desc').value.trim();
-    if (!url) { showToast(t('toastFillRequired'), 'error'); return; }
+    if (!url) { showToast('Заповніть обов\'язкові поля', 'error'); return; }
     const p = DB.projects.find(x => x.id === projectId);
     if (!p) return;
     if (!p.links) p.links = [];
     p.links.push({ url, desc });
-    saveData(); closeModal(); openProjectDetails(projectId); showToast(t('toastProjectUpdated'));
+    saveData(); closeModal(); openProjectDetails(projectId); showToast('Проект оновлено');
 }
 function deleteProjectLink(projectId, idx) {
-    showConfirm(t('confirmDeleteRecord'), () => {
+    showConfirm('Видалити цей запис?', () => {
         const p = DB.projects.find(x => x.id === projectId);
         if (!p) return;
         p.links.splice(idx, 1);
-        saveData(); openProjectDetails(projectId); showToast(t('toastRecordDeleted'));
+        saveData(); openProjectDetails(projectId); showToast('Запис видалено');
     });
 }
 function deleteProject(id) {
-    showConfirm(t('confirmTrash'), () => {
+    showConfirm('Відправити в кошик?', () => {
         const p = DB.projects.find(x => x.id === id);
-        if (p) { p.deleted = true; p.archived = false; saveData(); closeDetailModal(); renderProjects(); showToast(t('toastTrashed')); }
+        if (p) { p.deleted = true; p.archived = false; saveData(); closeDetailModal(); renderProjects(); showToast('Проект в кошику'); }
     });
 }
 
 function addAdvance(projectId) {
     openModal(`<div class="p-6">
-        <h3 class="text-lg font-bold mb-5">${t('newAdvance')}</h3>
+        <h3 class="text-lg font-bold mb-5">Новий авансовий платіж</h3>
         <div class="space-y-4">
-            <div><label class="${labelClass()}">${t('advanceDate')}</label>
+            <div><label class="${labelClass()}">Дата *</label>
                 <input type="date" id="advance-date" value="${new Date().toISOString().split('T')[0]}" class="${inputClass()}"></div>
-            <div><label class="${labelClass()}">${t('advanceAmount')}</label>
+            <div><label class="${labelClass()}">Сума, $ *</label>
                 <input type="number" step="0.01" id="advance-amount" class="${inputClass()}" placeholder="0.00"></div>
-            <div><label class="${labelClass()}">${t('advanceComment')}</label>
+            <div><label class="${labelClass()}">Коментар</label>
                 <input id="advance-comment" class="${inputClass()}" placeholder="..."></div>
         </div>
         <div class="flex gap-3 mt-6">
-            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">${t('cancel')}</button>
-            <button onclick="saveAdvance('${projectId}',-1)" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">${t('save')}</button>
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">Скасувати</button>
+            <button onclick="saveAdvance('${projectId}',-1)" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">Зберегти</button>
         </div>
     </div>`);
 }
@@ -1897,18 +1438,18 @@ function editAdvance(projectId, idx) {
     if (!p || !p.advances[idx]) return;
     const a = p.advances[idx];
     openModal(`<div class="p-6">
-        <h3 class="text-lg font-bold mb-5">${t('editAdvance')}</h3>
+        <h3 class="text-lg font-bold mb-5">Редагувати аванс</h3>
         <div class="space-y-4">
-            <div><label class="${labelClass()}">${t('advanceDate')}</label>
+            <div><label class="${labelClass()}">Дата *</label>
                 <input type="date" id="advance-date" value="${a.date}" class="${inputClass()}"></div>
-            <div><label class="${labelClass()}">${t('advanceAmount')}</label>
+            <div><label class="${labelClass()}">Сума, $ *</label>
                 <input type="number" step="0.01" id="advance-amount" value="${a.amount}" class="${inputClass()}"></div>
-            <div><label class="${labelClass()}">${t('advanceComment')}</label>
+            <div><label class="${labelClass()}">Коментар</label>
                 <input id="advance-comment" value="${a.comment || ''}" class="${inputClass()}"></div>
         </div>
         <div class="flex gap-3 mt-6">
-            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">${t('cancel')}</button>
-            <button onclick="saveAdvance('${projectId}',${idx})" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">${t('save')}</button>
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">Скасувати</button>
+            <button onclick="saveAdvance('${projectId}',${idx})" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">Зберегти</button>
         </div>
     </div>`);
 }
@@ -1916,7 +1457,7 @@ function saveAdvance(projectId, idx) {
     const date = document.getElementById('advance-date').value;
     const amount = parseFloat(document.getElementById('advance-amount').value) || 0;
     const comment = document.getElementById('advance-comment').value.trim();
-    if (!date || amount <= 0) { showToast(t('toastFillDateAmount'), 'error'); return; }
+    if (!date || amount <= 0) { showToast('Заповніть дату та суму', 'error'); return; }
     const p = DB.projects.find(x => x.id === projectId);
     if (!p) return;
     if (!p.advances) p.advances = [];
@@ -1925,10 +1466,10 @@ function saveAdvance(projectId, idx) {
     const advSum = calcAdvancesSum(p);
     if (advSum >= p.total && p.total > 0) p.status = 'paid';
     else if (advSum > 0) p.status = 'advance';
-    saveData(); closeModal(); openProjectDetails(projectId); renderProjects(); showToast(t('toastAdvanceSaved'));
+    saveData(); closeModal(); openProjectDetails(projectId); renderProjects(); showToast('Аванс збережено');
 }
 function deleteAdvance(projectId, idx) {
-    showConfirm(t('confirmDeleteAdvance'), () => {
+    showConfirm('Видалити цей аванс?', () => {
         const p = DB.projects.find(x => x.id === projectId);
         if (!p) return;
         p.advances.splice(idx, 1);
@@ -1936,7 +1477,7 @@ function deleteAdvance(projectId, idx) {
         if (advSum >= p.total && p.total > 0) p.status = 'paid';
         else if (advSum > 0) p.status = 'advance';
         else p.status = 'none';
-        saveData(); openProjectDetails(projectId); renderProjects(); showToast(t('toastAdvanceDeleted'));
+        saveData(); openProjectDetails(projectId); renderProjects(); showToast('Аванс видалено');
     });
 }
 
@@ -1944,9 +1485,9 @@ function deleteAdvance(projectId, idx) {
 // ARCHIVE & TRASH
 // ====================================================================
 function archiveProject(id) {
-    showConfirm(t('confirmArchive'), () => {
+    showConfirm('Відправити проект в архів?', () => {
         const p = DB.projects.find(x => x.id === id);
-        if (p) { p.archived = true; saveData(); renderProjects(); showToast(t('toastArchived')); }
+        if (p) { p.archived = true; saveData(); renderProjects(); showToast('Проект відправлено в архів'); }
     });
 }
 function renderArchive() {
@@ -1957,24 +1498,24 @@ function renderArchive() {
     empty.classList.add('hidden');
     tbody.innerHTML = projects.map(p => `
         <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/40 transition-colors">
-            <td class="px-4 py-3 text-sm">${new Date(p.date).toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-GB')}</td>
+            <td class="px-4 py-3 text-sm">${new Date(p.date).toLocaleDateString('uk-UA')}</td>
             <td class="px-4 py-3 text-sm">${getDesignerName(p.designerId)}</td>
             <td class="px-4 py-3 font-medium text-sm">${p.name}</td>
             <td class="px-4 py-3 text-right text-sm">${fmt(p.area)}</td>
             <td class="px-4 py-3 text-right font-semibold text-sm">$${fmt(p.total)}</td>
             <td class="px-4 py-3 text-center">
                 <div class="flex gap-1 justify-center">
-                    <button onclick="unarchiveProject('${p.id}')" class="text-xs px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 font-semibold transition-colors">${t('unarchive')}</button>
-                    <button onclick="trashProject('${p.id}')" class="text-xs px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 font-semibold transition-colors">${t('moveToTrash')}</button>
+                    <button onclick="unarchiveProject('${p.id}')" class="text-xs px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 font-semibold transition-colors">Розархівувати</button>
+                    <button onclick="trashProject('${p.id}')" class="text-xs px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 font-semibold transition-colors">В кошик</button>
                 </div>
             </td>
         </tr>`).join('');
 }
-function unarchiveProject(id) { const p = DB.projects.find(x => x.id === id); if (p) { p.archived = false; saveData(); renderArchive(); renderProjects(); showToast(t('toastUnarchived')); } }
+function unarchiveProject(id) { const p = DB.projects.find(x => x.id === id); if (p) { p.archived = false; saveData(); renderArchive(); renderProjects(); showToast('Проект розархівовано'); } }
 function trashProject(id) {
-    showConfirm(t('confirmTrash'), () => {
+    showConfirm('Відправити в кошик?', () => {
         const p = DB.projects.find(x => x.id === id);
-        if (p) { p.deleted = true; p.archived = false; saveData(); renderArchive(); renderTrash(); showToast(t('toastTrashed')); }
+        if (p) { p.deleted = true; p.archived = false; saveData(); renderArchive(); renderTrash(); showToast('Проект в кошику'); }
     });
 }
 function renderTrash() {
@@ -1984,24 +1525,23 @@ function renderTrash() {
     const projects = DB.projects.filter(p => p.deleted);
     if (!projects.length) { tbody.innerHTML = ''; empty.classList.remove('hidden'); btn.classList.add('hidden'); return; }
     empty.classList.add('hidden'); btn.classList.remove('hidden');
-    btn.querySelector('span').textContent = t('emptyTrash');
     tbody.innerHTML = projects.map(p => `
         <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/40 transition-colors">
-            <td class="px-4 py-3 text-sm">${new Date(p.date).toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-GB')}</td>
+            <td class="px-4 py-3 text-sm">${new Date(p.date).toLocaleDateString('uk-UA')}</td>
             <td class="px-4 py-3 text-sm">${getDesignerName(p.designerId)}</td>
             <td class="px-4 py-3 font-medium text-sm">${p.name}</td>
             <td class="px-4 py-3 text-right font-semibold text-sm">$${fmt(p.total)}</td>
             <td class="px-4 py-3 text-center">
                 <div class="flex gap-1 justify-center">
-                    <button onclick="restoreProject('${p.id}')" class="text-xs px-3 py-1.5 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 hover:bg-green-100 font-semibold transition-colors">${t('restore')}</button>
-                    <button onclick="permanentDelete('${p.id}')" class="text-xs px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 font-semibold transition-colors">${t('deletePerm')}</button>
+                    <button onclick="restoreProject('${p.id}')" class="text-xs px-3 py-1.5 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 hover:bg-green-100 font-semibold transition-colors">Відновити</button>
+                    <button onclick="permanentDelete('${p.id}')" class="text-xs px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 font-semibold transition-colors">Видалити назавжди</button>
                 </div>
             </td>
         </tr>`).join('');
 }
-function restoreProject(id) { const p = DB.projects.find(x => x.id === id); if (p) { p.deleted = false; saveData(); renderTrash(); renderProjects(); showToast(t('toastRestored')); } }
-function permanentDelete(id) { showConfirm(t('confirmDeletePerm'), () => { DB.projects = DB.projects.filter(x => x.id !== id); saveData(); renderTrash(); showToast(t('toastDeletedPerm')); }); }
-function emptyTrash() { showConfirm(t('confirmEmptyTrash'), () => { DB.projects = DB.projects.filter(p => !p.deleted); saveData(); renderTrash(); showToast(t('toastTrashEmptied')); }); }
+function restoreProject(id) { const p = DB.projects.find(x => x.id === id); if (p) { p.deleted = false; saveData(); renderTrash(); renderProjects(); showToast('Проект відновлено'); } }
+function permanentDelete(id) { showConfirm('Видалити НАЗАВЖДИ?', () => { DB.projects = DB.projects.filter(x => x.id !== id); saveData(); renderTrash(); showToast('Видалено назавжди'); }); }
+function emptyTrash() { showConfirm('Очистити весь кошик?', () => { DB.projects = DB.projects.filter(p => !p.deleted); saveData(); renderTrash(); showToast('Кошик очищено'); }); }
 
 // ====================================================================
 // OTHER INCOME
@@ -2025,7 +1565,7 @@ function renderOtherIncomes() {
 
     tbody.innerHTML = incomes.map(i => `
         <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/40 transition-colors">
-            <td class="px-4 py-3 text-sm">${new Date(i.date).toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-GB')}</td>
+            <td class="px-4 py-3 text-sm">${new Date(i.date).toLocaleDateString('uk-UA')}</td>
             <td class="px-4 py-3 text-sm">${i.description}</td>
             <td class="px-4 py-3 text-right font-semibold text-sm">₴${fmt(i.amount)}</td>
             <td class="px-4 py-3 text-center">
@@ -2044,15 +1584,15 @@ function renderOtherIncomes() {
                     <p class="font-semibold text-base leading-tight flex-1">${i.description}</p>
                     <p class="text-xl font-bold text-amber-600 dark:text-amber-400 shrink-0">₴${fmt(i.amount)}</p>
                 </div>
-                <p class="text-xs text-gray-400 mb-3">${new Date(i.date).toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-GB')}</p>
+                <p class="text-xs text-gray-400 mb-3">${new Date(i.date).toLocaleDateString('uk-UA')}</p>
                 <div class="flex gap-2 pt-3 border-t border-gray-100 dark:border-gray-800">
                     <button onclick="openOtherIncomeModal('${i.id}')" class="flex-1 text-xs py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 transition-colors font-semibold flex items-center justify-center gap-1">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                        ${t('edit')}
+                        Редагувати
                     </button>
                     <button onclick="deleteOtherIncome('${i.id}')" class="flex-1 text-xs py-1.5 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 transition-colors font-semibold flex items-center justify-center gap-1">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                        ${t('delete')}
+                        Видалити
                     </button>
                 </div>
             </div>`).join('');
@@ -2061,18 +1601,18 @@ function renderOtherIncomes() {
 function openOtherIncomeModal(id = null) {
     const i = id ? DB.otherIncomes.find(x => x.id === id) : null;
     openModal(`<div class="p-6">
-        <h3 class="text-lg font-bold mb-5">${i ? t('editRecord') : t('newRecordTitle')}</h3>
+        <h3 class="text-lg font-bold mb-5">${i ? 'Редагувати запис' : 'Новий дохід'}</h3>
         <div class="space-y-4">
-            <div><label class="${labelClass()}">${t('startDate')} *</label>
+            <div><label class="${labelClass()}">Дата початку *</label>
                 <input type="date" id="other-date" value="${i ? i.date : new Date().toISOString().split('T')[0]}" class="${inputClass()}"></div>
-            <div><label class="${labelClass()}">${t('descLabel')}</label>
-                <input id="other-desc" value="${i ? i.description : ''}" class="${inputClass()}" placeholder="${t('descPlaceholder')}"></div>
-            <div><label class="${labelClass()}">${t('amountUah')}</label>
+            <div><label class="${labelClass()}">Опис *</label>
+                <input id="other-desc" value="${i ? i.description : ''}" class="${inputClass()}" placeholder="Опис доходу"></div>
+            <div><label class="${labelClass()}">Сума, ₴ *</label>
                 <input type="number" step="0.01" id="other-amount" value="${i ? i.amount : ''}" class="${inputClass()}" placeholder="0.00"></div>
         </div>
         <div class="flex gap-3 mt-6">
-            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">${t('cancel')}</button>
-            <button onclick="saveOtherIncome('${id || ''}')" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">${t('save')}</button>
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition-colors">Скасувати</button>
+            <button onclick="saveOtherIncome('${id || ''}')" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">Зберегти</button>
         </div>
     </div>`);
 }
@@ -2080,12 +1620,12 @@ function saveOtherIncome(id) {
     const date = document.getElementById('other-date').value;
     const description = document.getElementById('other-desc').value.trim();
     const amount = parseFloat(document.getElementById('other-amount').value) || 0;
-    if (!date || !description || amount <= 0) { showToast(t('toastFillAll'), 'error'); return; }
+    if (!date || !description || amount <= 0) { showToast('Заповніть всі поля', 'error'); return; }
     if (id) { const i = DB.otherIncomes.find(x => x.id === id); if (i) Object.assign(i, { date, description, amount }); }
     else DB.otherIncomes.push({ id: uuid(), date, description, amount });
-    saveData(); closeModal(); renderOtherIncomes(); showToast(t('toastRecordSaved'));
+    saveData(); closeModal(); renderOtherIncomes(); showToast('Запис збережено');
 }
-function deleteOtherIncome(id) { showConfirm(t('confirmDeleteRecord'), () => { DB.otherIncomes = DB.otherIncomes.filter(x => x.id !== id); saveData(); renderOtherIncomes(); showToast(t('toastRecordDeleted')); }); }
+function deleteOtherIncome(id) { showConfirm('Видалити цей запис?', () => { DB.otherIncomes = DB.otherIncomes.filter(x => x.id !== id); saveData(); renderOtherIncomes(); showToast('Запис видалено'); }); }
 
 // ====================================================================
 // STATISTICS
@@ -2100,7 +1640,7 @@ function populateStatsYears() {
         const sel = document.getElementById(sid);
         if (!sel) return;
         const val = sel.value;
-        sel.innerHTML = `<option value="">${t('allYears')}</option>`;
+        sel.innerHTML = `<option value="">Всі</option>`;
         sorted.forEach(y => { sel.innerHTML += `<option value="${y}">${y}</option>`; });
         sel.value = val;
     });
@@ -2129,63 +1669,57 @@ function renderStats() {
     if (year) others = others.filter(i => new Date(i.date).getFullYear() === parseInt(year));
     const otherIncome = others.reduce((s, i) => s + i.amount, 0);
     document.getElementById('stats-cards').innerHTML = `
-        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500">${t('totalProjects')}</p><p class="text-2xl font-bold mt-1">${totalProjects}</p></div>
-        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500">${t('advancesReceived')}</p><p class="text-2xl font-bold mt-1 text-green-600">$${fmt(totalAdvances)}</p></div>
-        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500">${t('outstandingDebt')}</p><p class="text-2xl font-bold mt-1 text-red-600">$${fmt(totalDebt)}</p></div>
-        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500">${t('otherIncome')}</p><p class="text-2xl font-bold mt-1 text-amber-600">₴${fmt(otherIncome)}</p></div>
-        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500">${t('avgArea')}</p><p class="text-2xl font-bold mt-1">${fmt(avgArea)} m²</p></div>
+        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500">Всього проектів</p><p class="text-2xl font-bold mt-1">${totalProjects}</p></div>
+        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500">3D Аванси</p><p class="text-2xl font-bold mt-1 text-green-600">$${fmt(totalAdvances)}</p></div>
+        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500">Заборгованість</p><p class="text-2xl font-bold mt-1 text-red-600">$${fmt(totalDebt)}</p></div>
+        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500">Інші доходи</p><p class="text-2xl font-bold mt-1 text-amber-600">₴${fmt(otherIncome)}</p></div>
+        <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4"><p class="text-xs text-gray-500">Середня площа</p><p class="text-2xl font-bold mt-1">${fmt(avgArea)} м²</p></div>
     `;
     renderBarChart(year);
 }
-function renderBarChart(year) {
-    const months = {};
-    for (let m = 0; m < 12; m++) months[m] = { advances: 0, other: 0 };
-    DB.projects.filter(p => !p.deleted).forEach(p => {
-        (p.advances || []).forEach(a => {
-            const d = new Date(a.date);
-            if (year && d.getFullYear() !== parseInt(year)) return;
-            months[d.getMonth()].advances += parseFloat(a.amount || 0);
-        });
-    });
-    DB.otherIncomes.forEach(i => {
-        const d = new Date(i.date);
-        if (year && d.getFullYear() !== parseInt(year)) return;
-        months[d.getMonth()].other += i.amount;
-    });
-    const maxVal = Math.max(...Object.values(months).map(m => m.advances + m.other), 1);
-    const ms = T[currentLang].monthsShort;
-    let chartHtml = '<div class="flex items-end gap-1 md:gap-2 h-56">';
-    for (let m = 0; m < 12; m++) {
-        const total = months[m].advances + months[m].other;
-        const h = total > 0 ? Math.max((total / maxVal) * 100, 3) : 0;
-        const advH = (total > 0 && months[m].advances > 0) ? (months[m].advances / total) * 100 : 0;
-        const otherH = (total > 0 && months[m].other > 0) ? (months[m].other / total) * 100 : 0;
-        chartHtml += `
-            <div class="flex-1 flex flex-col items-center justify-end h-full group">
-                <div class="relative w-full flex flex-col justify-end rounded-t-md overflow-visible" style="height:${h > 0 ? h : 0.5}%">
-                    ${total > 0 ? `<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-150 bg-gray-900 dark:bg-gray-700 text-white text-xs rounded-lg px-3 py-2 shadow-xl z-30 pointer-events-none whitespace-nowrap">
-                        <div class="flex items-center gap-1.5 mb-0.5"><span class="w-2 h-2 rounded-sm bg-indigo-400 inline-block"></span>3D: <span class="font-bold">$${fmt(months[m].advances)}</span></div>
-                        <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-amber-400 inline-block"></span>${t('navOther')}: <span class="font-bold">₴${fmt(months[m].other)}</span></div>
-                    </div>` : ''}
-                    ${advH > 0 ? `<div class="w-full bg-indigo-500 rounded-t-sm" style="height:${advH}%"></div>` : ''}
-                    ${otherH > 0 ? `<div class="w-full bg-amber-400 ${advH === 0 ? 'rounded-t-sm' : ''}" style="height:${otherH}%"></div>` : ''}
-                </div>
-                <span class="text-xs text-gray-400 mt-2 select-none">${ms[m]}</span>
-            </div>`;
-    }
-    chartHtml += '</div>';
-    chartHtml += `<div class="flex gap-6 mt-4 justify-center text-xs text-gray-500">
-        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-indigo-500 inline-block"></span>${t('legend3d')}</span>
-        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span>${t('legendOther')}</span>
+function renderBarChart(year){
+    const months=Array.from({length:12},()=>({advances:0,other:0}));
+    const add=(date,key,amount)=>{
+        const d=new Date(date);
+        if(isNaN(d)||(year&&d.getFullYear()!==parseInt(year)))return;
+        months[d.getMonth()][key]+=parseFloat(amount||0);
+    };
+    DB.projects.filter(p=>!p.deleted).forEach(p=>(p.advances||[]).forEach(a=>add(a.date,'advances',a.amount)));
+    DB.otherIncomes.forEach(i=>add(i.date,'other',i.amount));
+    // Долари та гривні — два окремі графіки, кожен зі своєю шкалою
+    document.getElementById('stats-chart').innerHTML='<div class="space-y-8">'+
+        currencyChart(months,'Доходи в доларах','$',[{key:'advances',label:'3D Аванси',color:'bg-indigo-500'}])+
+        currencyChart(months,'Доходи в гривнях','₴',[{key:'other',label:'Інші доходи',color:'bg-amber-500'}])+'</div>';
+}
+function currencyChart(months,title,sign,series){
+    const money=n=>sign+Math.round(n).toLocaleString('uk-UA');
+    const totals=months.map(m=>series.reduce((s,x)=>s+m[x.key],0));
+    const max=Math.max(...totals,1);
+    const bars=months.map((m,i)=>{
+        const tip=MONTHS_UA[i]+series.map(x=>`\n${x.label}: ${sign}${fmt(m[x.key])}`).join('');
+        const parts=series.filter(x=>m[x.key]>0).map(x=>`<div class="${x.color}" style="flex:${m[x.key]/totals[i]} 1 0%"></div>`).join('');
+        return `<div class="flex-1 min-w-0" title="${tip}">
+            <div class="h-48 flex flex-col justify-end border-b border-gray-200 dark:border-gray-700">
+                ${totals[i]>0?`<span class="text-center whitespace-nowrap text-gray-600 dark:text-gray-300 mb-1" style="font-size:10px">${money(totals[i])}</span>
+                <div class="flex flex-col rounded-t-md overflow-hidden mx-1" style="height:${Math.max(totals[i]/max*85,1.5)}%">${parts}</div>`:''}
+            </div>
+            <p class="text-xs text-gray-400 mt-2 text-center">${MONTHS_UA[i].substring(0,3)}</p>
+        </div>`;
+    }).join('');
+    const legend=series.map(x=>`<span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm ${x.color}"></span>${x.label}</span>`).join('');
+    return `<div style="min-width:600px">
+        <div class="flex flex-wrap items-center gap-4 mb-3 text-xs text-gray-500 dark:text-gray-400">
+            <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100">${title}: ${money(totals.reduce((a,b)=>a+b,0))}</h4>${legend}
+        </div>
+        <div class="flex">${bars}</div>
     </div>`;
-    document.getElementById('stats-chart').innerHTML = chartHtml;
 }
 function renderMonthlyDetails() {
     const year = document.getElementById('stats-monthly-year')?.value;
     const month = document.getElementById('stats-monthly-month')?.value;
     const container = document.getElementById('monthly-details-content');
     if (!year || month === '') {
-        container.innerHTML = `<div class="text-center text-gray-400 py-16"><p class="font-semibold">${t('selectYearMonth')}</p></div>`;
+        container.innerHTML = `<div class="text-center text-gray-400 py-16"><p class="font-semibold">Оберіть рік та місяць</p></div>`;
         return;
     }
     const y = parseInt(year), m = parseInt(month);
@@ -2200,15 +1734,15 @@ function renderMonthlyDetails() {
     const totalAdv = advances.reduce((s, a) => s + parseFloat(a.amount || 0), 0);
     const totalOther = others.reduce((s, i) => s + i.amount, 0);
     let html = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl p-5 text-center border border-indigo-100 dark:border-indigo-800"><p class="text-xs text-gray-500">${t('advances3d')}</p><p class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">$${fmt(totalAdv)}</p><p class="text-xs text-gray-400 mt-1">${advances.length} payments</p></div>
-        <div class="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-5 text-center border border-amber-100 dark:border-amber-800"><p class="text-xs text-gray-500">${t('navOther')}</p><p class="text-2xl font-bold text-amber-600 dark:text-amber-400">₴${fmt(totalOther)}</p><p class="text-xs text-gray-400 mt-1">${others.length} records</p></div>
+        <div class="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl p-5 text-center border border-indigo-100 dark:border-indigo-800"><p class="text-xs text-gray-500">3D Аванси</p><p class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">$${fmt(totalAdv)}</p><p class="text-xs text-gray-400 mt-1">${advances.length} платежів</p></div>
+        <div class="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-5 text-center border border-amber-100 dark:border-amber-800"><p class="text-xs text-gray-500">Інші доходи</p><p class="text-2xl font-bold text-amber-600 dark:text-amber-400">₴${fmt(totalOther)}</p><p class="text-xs text-gray-400 mt-1">${others.length} записів</p></div>
     </div>`;
     if (advances.length) {
         html += `<div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 mb-4 overflow-hidden">
-            <div class="px-4 py-3 bg-indigo-50 dark:bg-indigo-900/20 font-semibold text-sm text-indigo-700 dark:text-indigo-300">${t('advances3d')}</div>
+            <div class="px-4 py-3 bg-indigo-50 dark:bg-indigo-900/20 font-semibold text-sm text-indigo-700 dark:text-indigo-300">3D Аванси</div>
             <table class="w-full text-sm"><tbody class="divide-y divide-gray-50 dark:divide-gray-800">`;
         advances.forEach(a => { html += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/40">
-            <td class="px-4 py-2.5 text-sm">${new Date(a.date).toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-GB')}</td>
+            <td class="px-4 py-2.5 text-sm">${new Date(a.date).toLocaleDateString('uk-UA')}</td>
             <td class="px-4 py-2.5 text-sm font-medium">${a.projectName}</td>
             <td class="px-4 py-2.5 text-xs text-gray-400">${a.comment || ''}</td>
             <td class="px-4 py-2.5 text-right font-bold text-green-600 text-sm">$${fmt(a.amount)}</td>
@@ -2217,17 +1751,17 @@ function renderMonthlyDetails() {
     }
     if (others.length) {
         html += `<div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 mb-4 overflow-hidden">
-            <div class="px-4 py-3 bg-amber-50 dark:bg-amber-900/20 font-semibold text-sm text-amber-700 dark:text-amber-300">${t('navOther')}</div>
+            <div class="px-4 py-3 bg-amber-50 dark:bg-amber-900/20 font-semibold text-sm text-amber-700 dark:text-amber-300">Інші доходи</div>
             <table class="w-full text-sm"><tbody class="divide-y divide-gray-50 dark:divide-gray-800">`;
         others.forEach(i => { html += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/40">
-            <td class="px-4 py-2.5 text-sm">${new Date(i.date).toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-GB')}</td>
+            <td class="px-4 py-2.5 text-sm">${new Date(i.date).toLocaleDateString('uk-UA')}</td>
             <td class="px-4 py-2.5 text-sm">${i.description}</td>
             <td class="px-4 py-2.5 text-right font-bold text-amber-600 text-sm">₴${fmt(i.amount)}</td>
         </tr>`; });
         html += `</tbody></table></div>`;
     }
     if (!advances.length && !others.length)
-        html += `<div class="text-center text-gray-400 py-16"><p class="font-semibold">${t('noDataPeriod')}</p></div>`;
+        html += `<div class="text-center text-gray-400 py-16"><p class="font-semibold">За обраний період даних немає</p></div>`;
     container.innerHTML = html;
 }
 
@@ -2240,7 +1774,7 @@ function exportData() {
     const a = document.createElement('a');
     a.href = url; a.download = `crm-studio-${new Date().toISOString().split('T')[0]}.json`;
     a.click(); URL.revokeObjectURL(url);
-    showToast(t('toastExported'), 'info');
+    showToast('Дані експортовано', 'info');
 }
 function importData(event) {
     const file = event.target.files[0];
@@ -2249,11 +1783,11 @@ function importData(event) {
     reader.onload = (e) => {
         try {
             const imported = JSON.parse(e.target.result);
-            showConfirm(t('confirmImport'), () => {
+            showConfirm('Імпортувати дані? Поточні дані буде замінено!', () => {
                 DB = { ...DB_DEFAULTS, ...imported };
-                saveData(); initTheme(); navigateTo(currentSection); showToast(t('toastImported'));
+                saveData(); initTheme(); navigateTo(currentSection); showToast('Дані імпортовано успішно');
             });
-        } catch { showToast(t('toastInvalidFile'), 'error'); }
+        } catch { showToast('Помилка: невірний формат файлу', 'error'); }
     };
     reader.readAsText(file);
     event.target.value = '';
